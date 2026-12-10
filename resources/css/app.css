@@ -1,0 +1,323 @@
+@import 'tailwindcss';
+@import './typography.css';
+
+/* Self-hosted fonts of gofrancetours.com (latin subsets, font-display: swap). */
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/inter/files/inter-latin-wght-italic.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url('@fontsource/poppins/files/poppins-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 800;
+    src: url('@fontsource/poppins/files/poppins-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter Tight Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Fraunces Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Manrope Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Lexend Deca Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/lexend-deca/files/lexend-deca-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Playfair Display Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400 900;
+    src: url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('@fontsource/lato/files/lato-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Spectral';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('@fontsource/spectral/files/spectral-latin-400-normal.woff2') format('woff2');
+}
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ |----------------------------------------------------------------------
+ | DESIGN TOKENS: the ONLY place to change when re-skinning a brand.
+ | See docs/reference/DESIGN_SYSTEM.md
+ |----------------------------------------------------------------------
+ | Brand palette (copied from gofrancetours.com): red #BF3E28, blue #3B537F,
+ | slate #2F4468, ink #141D2E, cream #FDFAF5, olive #8B8F54, gold #DFBE57,
+ | stars #FFB000, orange #EA9216, dark #203646.
+ | Contrast (WCAG AA): white on red 5.3:1, white on blue 7.7:1; text on olive
+ | and orange must be ink (white fails there).
+ */
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Poppins", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+    --font-tight: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
+    --font-manrope: "Manrope Variable", "Inter Variable", ui-sans-serif, sans-serif;
+    --font-lexend: "Lexend Deca Variable", "Inter Variable", ui-sans-serif, sans-serif;
+    --font-playfair: "Playfair Display Variable", ui-serif, Georgia, serif;
+    --font-lato: "Lato", ui-sans-serif, sans-serif;
+    --font-spectral: "Spectral", ui-serif, Georgia, serif;
+
+    --color-brand-red: #bf3e28;
+    --color-brand-red-dark: #9e3220;
+    --color-brand-blue: #3b537f;
+    --color-brand-navy: #2f4468;
+    --color-brand-navy-soft: #3b537f;
+    --color-brand-navy-dark: #203646;
+    --color-brand-night: #0f2230;
+    --color-brand-link: #28467e;
+    --color-brand-cream: #fdfaf5;
+    --color-brand-sand: #f0ebe5;
+    --color-brand-mist: #fdfaf5;
+    --color-brand-olive: #8b8f54;
+    --color-brand-gold: #dfbe57;
+    --color-brand-gold-dark: #c9a63f;
+    --color-brand-star: #ffb000;
+    --color-brand-star-yellow: #f4cc0b;
+    --color-brand-orange: #ea9216;
+    --color-brand-sky: #e6eefb;
+    --color-brand-sky-light: #f3faff;
+    --color-ink: #141d2e;
+    --color-ink-soft: #595959;
+
+    --breakpoint-xs: 30rem;
+
+    --radius-card: .375rem;
+    --shadow-card: 0 4px 18px rgb(20 29 46 / .12);
+
+    --animate-fade-up: fade-up 0.4s ease-out both;
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background: #fff;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700;
+        /* even line lengths: never one word alone on the last line (e.g. "Chauffeur Driven / Tours Packages") */
+        text-wrap: balance; }
+    p { text-wrap: pretty; }
+    h1, h2 { font-family: var(--font-display); }
+    h1 { font-size: 2rem; font-weight: 800; }
+    @media (min-width: 40rem) { h1 { font-size: 2.75rem; } }
+    h2 { font-size: 1.75rem; } h3 { font-size: 1.25rem; }
+    @media (min-width: 40rem) { h2 { font-size: 2.375rem; } h3 { font-size: 1.5rem; } }
+    :focus-visible { outline: 3px solid var(--color-brand-orange); outline-offset: 2px; border-radius: 4px; }
+    img { height: auto; }
+    /* Tailwind v4 no longer shows the hand cursor on buttons */
+    button:not(:disabled), [role='button']:not(:disabled), summary { cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+}
+
+@layer components {
+    .container-x { width: 100%; max-width: 1390px; margin-inline: auto; padding-inline: 1rem; }
+    @media (min-width: 40rem) { .container-x { padding-inline: 1.5rem; } }
+
+    .prose-ggt { max-width: 65ch; }
+    .prose-ggt > * + * { margin-top: 1rem; }
+    .prose-ggt h2 { font-size: 1.5rem; margin-top: 2rem; font-family: var(--font-sans); }
+    .prose-ggt h3 { font-size: 1.2rem; margin-top: 1.5rem; }
+    .prose-ggt ul { list-style: disc; padding-left: 1.25rem; }
+    .prose-ggt ol { list-style: decimal; padding-left: 1.25rem; }
+    .prose-ggt a { color: var(--color-brand-red-dark); text-decoration: underline; }
+    /* Buttons: ONE system for every call to action. Square corners and bold text, as on gofrancetours.com. */
+    .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        min-height: 2.75rem; padding: .7rem 2rem; border: 2px solid transparent; border-radius: .25rem;
+        font-size: .95rem; font-weight: 700; line-height: 1.25; text-align: center;
+        cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-primary { background: var(--color-brand-red); color: #fff; }
+    .btn-primary:hover { background: var(--color-brand-red-dark); color: #fff; }
+    .btn-gold { background: var(--color-brand-gold); color: var(--color-ink); }
+    .btn-gold:hover { background: var(--color-brand-gold-dark); color: var(--color-ink); }
+    .btn-white { background: #fff; color: var(--color-brand-red); }
+    .btn-white:hover { background: var(--color-brand-cream); color: var(--color-brand-red-dark); }
+    .btn-outline { border-color: var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
+    .btn-outline:hover { background: var(--color-brand-navy); color: #fff; }
+    .btn-outline-red { border-color: var(--color-brand-red); color: var(--color-brand-red); background: #fff; }
+    .btn-outline-red:hover { background: var(--color-brand-red); color: #fff; }
+    .btn-outline-blue { border-color: var(--color-brand-blue); color: var(--color-brand-blue); background: transparent; }
+    .btn-outline-blue:hover { background: var(--color-brand-blue); color: #fff; }
+    .btn-outline-light { border-color: rgb(255 255 255 / .85); color: #fff; background: transparent; }
+    .btn-outline-light:hover { background: #fff; color: var(--color-brand-navy); }
+
+    .btn-sm { min-height: 2.25rem; padding: .45rem 1rem; font-size: .82rem; }
+    .btn-lg { min-height: 3.25rem; padding: .85rem 2.75rem; font-size: 1.05rem; }
+    /* full-width buttons of the home page tour cards */
+    .btn-card { width: 100%; min-height: 3.375rem; border-radius: 5px; font-size: 1.25rem; font-weight: 600; }
+
+    .field-label { display: block; font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
+    .field-input {
+        width: 100%; border: 2px solid #c9d3d9; border-radius: .5rem; background: #fff; color: var(--color-ink);
+        padding: .6rem .75rem; min-height: 2.75rem; font-size: 1rem; /* 16px stops iOS zoom */
+    }
+    .field-input:focus { border-color: var(--color-brand-blue); outline: none; box-shadow: 0 0 0 3px rgb(59 83 127 / .3); }
+    .field-input[aria-invalid='true'] { border-color: var(--color-brand-red); }
+    .field-error { color: var(--color-brand-red-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
+
+    .card { background: #fff; border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(7 47 71 / .06), 0 12px 32px -20px rgb(7 47 71 / .35); overflow: hidden; }
+    .card img { transition: transform 1s ease; }
+    .card:hover img { transform: scale(1.04); }
+
+    /* Home page package carousels, measured on the source: 30px between cards (two from 1024px), square slate arrows on
+       the edges from 768px, flat bars underneath. Without JavaScript the row simply scrolls. */
+    .tour-carousel { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .tour-viewport { overflow-x: auto; touch-action: pan-y; flex: 1; display: flex; }
+    .is-looping .tour-viewport { overflow: hidden; touch-action: pan-y; }
+    .tour-track { display: flex; gap: 30px; width: 100%; }
+    .tour-slide { display: flex; flex-direction: column; flex: 0 0 100%; min-width: 0; background: #f5f5f5; box-shadow: 0 0 10px rgb(0 0 0 / .24); }
+    .tour-slide-photo { display: block; position: relative; height: 100%; }
+    .tour-slide-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 39%, #1c2532); opacity: .7; }
+    .tour-dots { display: flex; justify-content: center; margin: 20px 0 -8px; min-height: 24px; }
+    .tour-dots button { display: grid; align-items: center; flex: 0 1 52px; height: 24px; padding-inline: 6px; cursor: pointer; }
+    .tour-dots button::before { content: ''; height: 4px; background: var(--color-brand-red); opacity: .2; }
+    .tour-dots button[aria-current="true"]::before { opacity: 1; }
+    .tour-carousel-bold .tour-dots button { flex-basis: 32px; }
+    .tour-carousel-bold .tour-dots button::before { height: 10px; }
+    .tour-arrow { display: none; }
+    @media (min-width: 48rem) {
+        .tour-viewport { padding-inline: 15px; }
+        .tour-arrow:not([hidden]) { display: grid; place-items: center; position: absolute; top: 305px; width: 45px; height: 45px; border-radius: 5%; background: rgb(24 52 72 / .76); color: rgb(237 237 237 / .9); cursor: pointer; }
+        .tour-arrow svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+        .tour-arrow-prev { left: -15px; }
+        .tour-arrow-next { right: -15px; }
+        .tour-carousel-bold .tour-arrow:not([hidden]) { top: 310px; border-radius: 5px; }
+        .tour-carousel-bold .tour-dots button { flex-basis: 94px; }
+        .tour-carousel-bold .tour-dots button::before { height: 6px; }
+    }
+    @media (min-width: 64rem) {
+        .tour-slide { flex-basis: calc(50% - 15px); }
+    }
+
+    /* Editorial eyebrow: small caps label with a leading rule */
+    .eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+    .eyebrow.centered::after { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+
+    /* Accent rule under section headings: Atlantic blue + red CTA colour */
+    .flag-rule { display: block; width: 3.5rem; height: 3px; margin-top: 1.25rem; background: linear-gradient(to right, var(--color-brand-blue) 0 64%, var(--color-brand-red) 64%); }
+    .flag-rule.centered { margin-inline: auto; }
+
+    /* Large step numerals (01, 02, 03) */
+    .step-num { font-family: var(--font-display); font-weight: 500; font-size: 3.5rem; line-height: 1; color: var(--color-brand-red); }
+    [x-cloak] { display: none !important; }
+}
+
+
+/* Package name ticker (pauses on hover, a plain wrapped list for reduced motion) */
+@layer components {
+    .marquee { overflow: hidden; }
+    .marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-duration, 60s) linear infinite; will-change: transform; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .marquee-track [aria-hidden="true"] { display: none; } }
+}
+
+/* Scroll reveal (see initReveal in app.js): hidden state, then the section gets .rv-in when it scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { overflow-x: clip; }
+    .rv { opacity: 0; transition: opacity .85s cubic-bezier(.22, .7, .2, 1) var(--rv-d, 0ms), transform .85s cubic-bezier(.22, .7, .2, 1) var(--rv-d, 0ms), filter .85s ease var(--rv-d, 0ms); will-change: opacity, transform; }
+    .rv-up { transform: translateY(2.5rem); }
+    .rv-rise { transform: translateY(4rem) scale(.96); }
+    .rv-left { transform: translateX(-2.5rem); }
+    .rv-right { transform: translateX(2.5rem); }
+    .rv-zoom { transform: scale(.92); }
+    .rv-blur { transform: translateY(1.5rem); filter: blur(10px); }
+    .rv-pop { transform: scale(.6) rotate(-8deg); transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+    .rv-in .rv { opacity: 1; transform: none; filter: none; }
+}
+
+input[type="date"] { cursor: pointer; }
+
+/* Centre a left-aligned text block on phones: .mobile-center below lg, .mobile-center-md below md */
+@media (max-width: 63.98rem) {
+    .mobile-center { text-align: center; }
+    .mobile-center :where(h1, h2, h3, p) { margin-inline: auto; }
+    .mobile-center :where(.flex) { justify-content: center; }
+}
+@media (max-width: 47.98rem) {
+    .mobile-center-md { text-align: center; }
+    .mobile-center-md :where(h1, h2, h3, p) { margin-inline: auto; }
+    .mobile-center-md :where(.flex) { justify-content: center; }
+}
+
+/* Header mega menus: full-width cream panel under the white bar (positioned against the header). */
+@layer components {
+  .mega-panel {
+    @apply absolute inset-x-0 top-full overflow-y-auto whitespace-normal bg-brand-sand text-left normal-case;
+    max-height: calc(100svh - 7rem);
+  }
+  .mega-wrap { @apply mx-auto w-full max-w-[80.625rem] px-4 xl:px-0; }
+}
+
+/* Hero quiz: question and option boxes, measured on the source's survey. */
+@layer components {
+  .quiz-question { @apply text-center font-serif text-[1.28rem] font-semibold leading-[1.3] tracking-normal text-[#1a2233]; }
+  .quiz-question-field { @apply text-center font-sans text-xl font-medium leading-[1.5] tracking-normal text-[#333]; }
+  /* 10px between boxes (6px between rows on phones); an odd last box is centred. Two per row on phones. */
+  .quiz-tiles { @apply mx-auto mt-7 flex max-w-[262px] flex-wrap justify-center gap-x-2.5 gap-y-1.5 sm:mt-[35px] sm:max-w-[582px] sm:gap-y-3; }
+  .quiz-tile { @apply flex h-[130px] w-[calc((100%-10px)/2)] flex-col items-center rounded-[5px] border border-black/20 bg-white pt-[14px] text-center text-base font-normal leading-4 text-[#333] transition-colors hover:border-brand-orange sm:h-[142px] sm:w-[138px] sm:pt-[25px]; }
+  .quiz-tile-on { @apply border-brand-orange; }
+  .quiz-select { @apply block h-[54px] w-full border border-[#545454] bg-white p-[15px] text-base text-black; }
+}

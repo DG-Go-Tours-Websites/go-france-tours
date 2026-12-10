@@ -1,0 +1,424 @@
+/* Type styles of headlines, titles and descriptions, MEASURED on gofrancetours.com (2026-12-10) at 390px and 1440px wide.
+   Each ty-* class names one kind of text; "body[data-page=...]" rules are pages where the source styles it differently.
+   Not layered on purpose: these win over base styles and plain utilities. Edit by hand. Satoshi and other fonts the source names but
+   never loads show there as the system sans-serif, so they do here. */
+.ty-about-text p { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-apart-item-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-apart-item-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.375rem; line-height: 1.2; text-wrap: wrap; }
+.ty-apart-title { font-family: var(--font-sans); font-weight: 900; font-size: 1.75rem; line-height: 1; text-wrap: wrap; }
+.ty-article-body h2 { font-family: var(--font-sans); font-weight: 600; font-size: 1.375rem; line-height: 1.2; text-wrap: wrap; }
+.ty-article-body li { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-article-body p { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-article-meta { font-family: var(--font-sans); font-weight: 600; font-size: 1.1875rem; line-height: 1.5; text-wrap: wrap; }
+.ty-article-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; text-wrap: wrap; }
+.ty-articles-title { font-family: var(--font-sans); font-weight: 400; font-size: 1.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-booking-card-text { font-family: var(--font-lato); font-weight: 400; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
+.ty-booking-card-title { font-family: var(--font-playfair); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-booking-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-booking-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-card-booked { font-family: var(--font-tight); font-weight: 400; font-size: 0.75rem; line-height: 1.5; text-wrap: wrap; }
+.ty-card-custom { font-family: var(--font-tight); font-weight: 400; font-size: 0.75rem; line-height: 1.5; text-wrap: wrap; }
+.ty-card-discount { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-card-incl { font-family: var(--font-tight); font-weight: 400; font-size: 0.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-card-inclh { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-card-more { font-family: var(--font-sans); font-weight: 500; font-size: 0.875rem; line-height: 1; text-wrap: wrap; }
+.ty-card-price { font-family: var(--font-tight); font-weight: 700; font-size: 1.5rem; line-height: 1.2; text-wrap: wrap; }
+.ty-card-reviews { font-family: var(--font-tight); font-weight: 400; font-size: 0.75rem; line-height: 1.5; text-wrap: wrap; }
+.ty-card-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; line-height: 1.2; text-wrap: wrap; }
+.ty-card-was { font-family: var(--font-sans); font-weight: 500; font-size: 0.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-compare-col { font-family: var(--font-manrope); font-weight: 800; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-compare-eyebrow { font-family: var(--font-manrope); font-weight: 600; font-size: 0.75rem; line-height: 1.5; text-wrap: wrap; }
+.ty-compare-eyebrow-b { font-family: var(--font-sans); font-weight: 600; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
+.ty-compare-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.4; text-wrap: wrap; }
+.ty-compare-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-contact-term { font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-contact-value { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.3; text-wrap: wrap; }
+.ty-counter-label { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-counters-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-cta-phone { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.3; text-wrap: wrap; }
+.ty-custom-text { font-family: var(--font-sans); font-weight: 500; font-size: 0.875rem; line-height: 1; text-wrap: wrap; }
+.ty-custom-title { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; line-height: 1.3; text-wrap: wrap; }
+.ty-day-num { font-family: sans-serif; font-weight: 500; font-size: 0.75rem; line-height: 1.5; text-wrap: wrap; }
+.ty-day-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-day-title { font-family: var(--font-sans); font-weight: 400; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-enquire-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.75rem; line-height: 2.429; text-wrap: wrap; }
+.ty-explore-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-explore-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-fact-label { font-family: sans-serif; font-weight: 500; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-fact-value { font-family: sans-serif; font-weight: 700; font-size: 1.5625rem; line-height: 1.5; text-wrap: wrap; }
+.ty-faq-a p { font-family: var(--font-lato); font-weight: 400; font-size: 0.9375rem; line-height: 1.3; text-wrap: wrap; }
+.ty-faq-group { font-family: var(--font-sans); font-weight: 400; font-size: 1.25rem; line-height: 1.3; text-wrap: wrap; }
+.ty-faq-q { font-family: var(--font-playfair); font-weight: 500; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-faqs-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1.0625rem; line-height: 1.647; text-wrap: wrap; }
+.ty-faqs-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-feature-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-feature-subtitle { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-feature-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-foot-copy { font-family: sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-foot-email { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-foot-heading { font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1.778; text-wrap: wrap; }
+.ty-foot-label { font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1; text-wrap: wrap; }
+.ty-foot-links { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-foot-phone { font-family: var(--font-spectral); font-weight: 400; font-size: 1.875rem; line-height: 1.333; text-wrap: wrap; }
+.ty-form-lead { font-family: var(--font-sans); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; text-wrap: wrap; }
+.ty-form-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-gallery-caption { font-family: var(--font-sans); font-weight: 400; font-size: 1.5rem; line-height: 1.2; text-wrap: wrap; }
+.ty-gallery-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-gallery-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-help-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.3; text-wrap: wrap; }
+.ty-help-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-hero-accent { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; line-height: 1.2; text-wrap: wrap; }
+.ty-hero-badge { font-family: var(--font-manrope); font-weight: 400; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
+.ty-hero-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-hero-stats { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
+.ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-hero-title { font-family: var(--font-sans); font-weight: 900; font-size: 1.75rem; line-height: 1; text-wrap: wrap; }
+.ty-highlight-title { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.21; text-wrap: wrap; }
+.ty-intro-bullet { font-family: var(--font-tight); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-intro-text { font-family: var(--font-manrope); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-intro-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-itin-h3 { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-journey-point { font-family: var(--font-sans); font-weight: 400; font-size: 0.8438rem; line-height: 1.5; text-wrap: wrap; }
+.ty-journey-reviews { font-family: sans-serif; font-weight: 400; font-size: 0.9375rem; line-height: 1; text-wrap: wrap; }
+.ty-journey-subtitle { font-family: var(--font-tight); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-journey-text { font-family: var(--font-sans); font-weight: 300; font-size: 0.875rem; line-height: 1.7; text-wrap: wrap; }
+.ty-journey-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.375rem; line-height: 1.2; text-wrap: wrap; }
+.ty-journeys-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-journeys-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-legal-body h3 { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-legal-body li { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-legal-body p { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-legal-title { font-family: var(--font-sans); font-weight: 600; font-size: 3.4375rem; line-height: 1.3; text-wrap: wrap; }
+.ty-list-point-text { font-family: var(--font-sans); font-weight: 300; font-size: 0.875rem; line-height: 1.55; text-wrap: wrap; }
+.ty-list-point-title { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.55; text-wrap: wrap; }
+.ty-offer-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.389; text-wrap: wrap; }
+.ty-offer-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-packages-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-packages-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-partners-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-pkg-badge-num { font-family: sans-serif; font-weight: 600; font-size: 0.6875rem; line-height: 1.3; text-wrap: wrap; }
+.ty-pkg-badges { font-family: sans-serif; font-weight: 600; font-size: 0.6875rem; line-height: 1.3; text-wrap: wrap; }
+.ty-pkg-summary { font-family: var(--font-tight); font-weight: 400; font-size: 1rem; line-height: 1.813; text-wrap: wrap; }
+.ty-pkg-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.75rem; line-height: 1.2; text-wrap: wrap; }
+.ty-point-text { font-family: var(--font-manrope); font-weight: 400; font-size: 0.75rem; line-height: 1.2; text-wrap: wrap; }
+.ty-point-text-b { font-family: var(--font-manrope); font-weight: 400; font-size: 0.9375rem; line-height: 1.2; text-wrap: wrap; }
+.ty-point-title { font-family: var(--font-manrope); font-weight: 600; font-size: 0.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-point-title-b { font-family: var(--font-manrope); font-weight: 600; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-post-meta { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
+.ty-post-more { font-family: sans-serif; font-weight: 600; font-size: 1rem; line-height: 1; text-wrap: wrap; }
+.ty-post-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; line-height: 1.3; text-wrap: wrap; }
+.ty-review-more { font-family: sans-serif; font-weight: 600; font-size: 1rem; line-height: 1; text-wrap: wrap; }
+.ty-review-name { font-family: var(--font-sans); font-weight: 500; font-size: 1rem; line-height: 1; text-wrap: wrap; }
+.ty-review-quote { font-family: var(--font-tight); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; text-wrap: wrap; }
+.ty-reviews-rating { font-family: var(--font-sans); font-weight: 300; font-size: 0.75rem; line-height: 1.2; text-wrap: wrap; }
+.ty-reviews-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-showing { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-step-num { font-family: var(--font-sans); font-weight: 300; font-size: 1.875rem; line-height: 1.2; text-wrap: wrap; }
+.ty-step-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-step-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-steps-title { font-family: var(--font-sans); font-weight: 600; font-size: 2rem; line-height: 1.2; text-wrap: wrap; }
+.ty-story-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-story-title { font-family: var(--font-sans); font-weight: 600; font-size: 2rem; line-height: 1.2; text-wrap: wrap; }
+.ty-tab { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-team-bio { font-family: var(--font-tight); font-weight: 400; font-size: 1rem; line-height: 1.4; text-wrap: wrap; }
+.ty-team-name { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; line-height: 1.2; text-wrap: wrap; }
+.ty-thanks-text { font-family: sans-serif; font-weight: 400; font-size: 1.875rem; line-height: 1.3; text-wrap: wrap; }
+.ty-thanks-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.375rem; line-height: 1; text-wrap: wrap; }
+.ty-ticker { font-family: var(--font-manrope); font-weight: 300; font-size: 1rem; line-height: 1.275; text-wrap: wrap; }
+.ty-tile-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.25rem; line-height: 1.1; text-wrap: wrap; }
+.ty-tile-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.1; text-wrap: wrap; }
+.ty-top-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-top-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-touch-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-trust-text { font-family: var(--font-manrope); font-weight: 300; font-size: 0.8125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-trust-title { font-family: var(--font-manrope); font-weight: 700; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
+.ty-way-meta { font-family: sans-serif; font-weight: 500; font-size: 1.125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-way-more { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1; text-wrap: wrap; }
+.ty-way-reviews { font-family: sans-serif; font-weight: 600; font-size: 0.9375rem; line-height: 1; text-wrap: wrap; }
+.ty-way-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; text-wrap: wrap; }
+.ty-way-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.375rem; line-height: 1.2; text-wrap: wrap; }
+.ty-ways-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-why-item-text { font-family: var(--font-manrope); font-weight: 300; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
+.ty-why-item-title { font-family: var(--font-manrope); font-weight: 700; font-size: 1.25rem; line-height: 1.2; text-wrap: wrap; }
+.ty-why-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
+.ty-foot-address { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.35; text-wrap: wrap; }
+.ty-cta-line { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.4; text-wrap: wrap; }
+.ty-cta-line-b { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.6; text-wrap: wrap; }
+.ty-ways-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; text-wrap: wrap; }
+.ty-itin-title { font-family: var(--font-sans); font-weight: 500; font-size: 2rem; line-height: 1.2; text-wrap: wrap; }
+.ty-about-title { font-family: var(--font-sans); font-weight: 600; font-size: 2rem; line-height: 1.2; text-wrap: wrap; }
+
+@media (min-width: 40rem) {
+    .ty-about-text p { font-family: var(--font-sans); font-weight: 400; font-size: 1.1875rem; line-height: 1.5; }
+    .ty-apart-item-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    .ty-apart-item-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.625rem; line-height: 1.2; }
+    .ty-apart-title { font-family: var(--font-sans); font-weight: 900; font-size: 2.75rem; line-height: 1.2; }
+    .ty-articles-title { font-family: var(--font-sans); font-weight: 400; font-size: 2.5rem; line-height: 1.2; }
+    .ty-booking-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1.375rem; line-height: 1.5; }
+    .ty-booking-title { font-family: var(--font-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    .ty-card-custom { font-family: var(--font-tight); font-weight: 400; font-size: 0.875rem; line-height: 1.5; }
+    .ty-card-reviews { font-family: var(--font-tight); font-weight: 400; font-size: 0.875rem; line-height: 1.5; }
+    .ty-card-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1.2; }
+    .ty-compare-col { font-family: var(--font-manrope); font-weight: 800; font-size: 1.875rem; line-height: 1.2; }
+    .ty-compare-eyebrow { font-family: var(--font-manrope); font-weight: 600; font-size: 0.875rem; line-height: 1.5; }
+    .ty-compare-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-contact-term { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+    .ty-counter-label { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+    .ty-counters-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    .ty-custom-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+    .ty-day-num { font-family: sans-serif; font-weight: 500; font-size: 1.125rem; line-height: 1.5; }
+    .ty-enquire-title { font-family: var(--font-sans); font-weight: 500; font-size: 3rem; line-height: 1.417; }
+    .ty-explore-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    .ty-explore-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    .ty-fact-label { font-family: var(--font-sans); font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
+    .ty-fact-value { font-family: sans-serif; font-weight: 700; font-size: 2rem; line-height: 1.5; }
+    .ty-faq-a p { font-family: var(--font-lato); font-weight: 400; font-size: 1rem; line-height: 1.8; }
+    .ty-faq-q { font-family: var(--font-playfair); font-weight: 500; font-size: 1.125rem; line-height: 1.5; }
+    .ty-faqs-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-feature-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-foot-copy { font-family: sans-serif; font-weight: 300; font-size: 1.125rem; line-height: 1; }
+    .ty-foot-email { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+    .ty-foot-heading { font-family: var(--font-sans); font-weight: 700; font-size: 1.375rem; line-height: 1; }
+    .ty-foot-label { font-family: var(--font-sans); font-weight: 700; font-size: 1.375rem; line-height: 1.5; }
+    .ty-foot-links { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+    .ty-foot-phone { font-family: var(--font-spectral); font-weight: 400; font-size: 2.625rem; line-height: 1.167; }
+    .ty-form-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    .ty-form-title { font-family: var(--font-sans); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-gallery-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1.375rem; line-height: 1.5; }
+    .ty-gallery-title { font-family: var(--font-serif); font-weight: 600; font-size: 3.125rem; line-height: 1.2; }
+    .ty-help-title { font-family: var(--font-sans); font-weight: 600; font-size: 2rem; line-height: 1.2; }
+    .ty-hero-accent { font-family: var(--font-sans); font-weight: 700; font-size: 2.375rem; line-height: 1.2; }
+    .ty-hero-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+    .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+    .ty-hero-title { font-family: var(--font-sans); font-weight: 900; font-size: 2.75rem; line-height: 1.2; }
+    .ty-highlight-title { font-family: var(--font-sans); font-weight: 400; font-size: 1.625rem; line-height: 1.21; }
+    .ty-intro-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-journey-subtitle { font-family: var(--font-tight); font-weight: 400; font-size: 0.875rem; line-height: 1.2; }
+    .ty-journey-text { font-family: var(--font-sans); font-weight: 300; font-size: 0.9375rem; line-height: 1.7; }
+    .ty-journey-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.3125rem; line-height: 1.2; }
+    .ty-journeys-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-legal-body h3 { font-family: var(--font-sans); font-weight: 700; font-size: 1.75rem; line-height: 1.2; }
+    .ty-legal-body li { font-family: var(--font-sans); font-weight: 400; font-size: 1.1875rem; line-height: 1.5; }
+    .ty-legal-body p { font-family: var(--font-sans); font-weight: 400; font-size: 1.1875rem; line-height: 1.5; }
+    .ty-legal-title { font-family: var(--font-sans); font-weight: 600; font-size: 4.6875rem; line-height: 1.3; }
+    .ty-list-point-text { font-family: var(--font-sans); font-weight: 300; font-size: 1rem; line-height: 1.55; }
+    .ty-list-point-title { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.55; }
+    .ty-offer-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.25rem; line-height: 1.5; }
+    .ty-offer-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    .ty-packages-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    .ty-partners-title { font-family: var(--font-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    .ty-pkg-summary { font-family: var(--font-tight); font-weight: 400; font-size: 1.25rem; line-height: 1.45; }
+    .ty-pkg-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.75rem; line-height: 1; }
+    .ty-point-text { font-family: var(--font-manrope); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+    .ty-point-text-b { font-family: var(--font-manrope); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+    .ty-point-title { font-family: var(--font-manrope); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+    .ty-point-title-b { font-family: var(--font-manrope); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+    .ty-reviews-rating { font-family: var(--font-sans); font-weight: 300; font-size: 0.875rem; line-height: 1.2; }
+    .ty-reviews-title { font-family: var(--font-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    .ty-step-num { font-family: var(--font-sans); font-weight: 300; font-size: 1.75rem; line-height: 1.2; }
+    .ty-step-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.1875rem; line-height: 1.5; }
+    .ty-step-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.1875rem; line-height: 1.2; }
+    .ty-story-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.1875rem; line-height: 1.5; }
+    .ty-story-title { font-family: var(--font-sans); font-weight: 600; font-size: 3.75rem; line-height: 1.2; }
+    .ty-thanks-title { font-family: var(--font-sans); font-weight: 600; font-size: 3.75rem; line-height: 1.2; }
+    .ty-ticker { font-family: var(--font-manrope); font-weight: 300; font-size: 1.0625rem; line-height: 1.2; }
+    .ty-tile-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.375rem; line-height: 1.1; }
+    .ty-tile-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.1; }
+    .ty-top-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    .ty-top-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    .ty-touch-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.75rem; line-height: 1.2; }
+    .ty-way-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    .ty-way-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+    .ty-ways-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    .ty-why-title { font-family: var(--font-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    .ty-foot-address { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.25; }
+    .ty-cta-line { font-family: sans-serif; font-weight: 400; font-size: 1.5rem; line-height: 1.35; }
+    .ty-cta-line-b { font-family: var(--font-sans); font-weight: 400; font-size: 1.375rem; line-height: 1.45; }
+    .ty-ways-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    .ty-itin-title { font-family: var(--font-sans); font-weight: 500; font-size: 3rem; line-height: 1.2; }
+    .ty-about-title { font-family: var(--font-sans); font-weight: 600; font-size: 3.75rem; line-height: 1.2; }
+}
+
+/* Per page */
+body[data-page='home'] .ty-articles-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='tours/self-drive'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='tours/chauffeur-driven'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='tours/coach-tours'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='why-us'] .ty-articles-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='about'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='group-tours'] .ty-compare-col { font-family: var(--font-manrope); font-weight: 900; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='honeymoon-tours'] .ty-compare-col { font-family: var(--font-manrope); font-weight: 800; font-size: 1.25rem; line-height: 1.2; }
+body[data-page='luxury-tours'] .ty-compare-col { font-family: sans-serif; font-weight: 800; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='small-group-tours'] .ty-compare-eyebrow { font-family: var(--font-manrope); font-weight: 600; font-size: 0.625rem; line-height: 1.5; }
+body[data-page='group-tours'] .ty-compare-eyebrow-b { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.5; }
+body[data-page='group-tours'] .ty-compare-lead { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.4; }
+body[data-page='honeymoon-tours'] .ty-compare-lead { font-family: var(--font-sans); font-weight: 400; font-size: 0.9375rem; line-height: 1.4; }
+body[data-page='luxury-tours'] .ty-compare-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.4; }
+body[data-page='group-tours'] .ty-compare-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='contact'] .ty-counter-label { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='contact'] .ty-counters-title { font-family: var(--font-sans); font-weight: 400; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='faqs'] .ty-faq-a p { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+body[data-page='group-tours'] .ty-faq-q { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.5; }
+body[data-page='escorted-tours'] .ty-faqs-lead { font-family: var(--font-manrope); font-weight: 500; font-size: 1.0625rem; line-height: 1.647; }
+body[data-page='honeymoon-tours'] .ty-faqs-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 0.9375rem; line-height: 1.867; }
+body[data-page='group-tours'] .ty-faqs-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='small-group-tours'] .ty-faqs-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='tours/coach-tours'] .ty-feature-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+body[data-page='honeymoon-tours'] .ty-feature-lead { font-family: var(--font-sans); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+body[data-page='luxury-tours'] .ty-feature-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+body[data-page='tours/coach-tours'] .ty-feature-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='private-tours'] .ty-feature-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='home'] .ty-hero-accent { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+body[data-page='why-us'] .ty-hero-accent { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='home'] .ty-hero-badge { font-family: var(--font-sans); font-weight: 600; font-size: 0.75rem; line-height: 1.2; }
+body[data-page='contact'] .ty-hero-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.3; }
+body[data-page='tours/self-drive'] .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='tours/chauffeur-driven'] .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='tours/coach-tours'] .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='home'] .ty-hero-title { font-family: var(--font-display); font-weight: 800; font-size: 1.5625rem; line-height: 1.3; }
+body[data-page='tours/self-drive'] .ty-hero-title { font-family: var(--font-sans); font-weight: 800; font-size: 1.75rem; line-height: 1; }
+body[data-page='why-us'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.75rem; line-height: 1; }
+body[data-page='meet-our-team'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.75rem; line-height: 1; }
+body[data-page='testimonials'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.75rem; line-height: 1; }
+body[data-page='faqs'] .ty-hero-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.875rem; line-height: 1; }
+body[data-page='blogs'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.75rem; line-height: 1; }
+body[data-page='luxury-tours'] .ty-intro-bullet { font-family: sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.2; }
+body[data-page='tours/self-drive'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+body[data-page='tours/chauffeur-driven'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+body[data-page='tours/coach-tours'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+body[data-page='why-us'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='honeymoon-tours'] .ty-intro-text { font-family: var(--font-manrope); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+body[data-page='luxury-tours'] .ty-intro-text { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+body[data-page='tours/self-drive'] .ty-intro-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='tours/chauffeur-driven'] .ty-intro-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='tours/coach-tours'] .ty-intro-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='why-us'] .ty-intro-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='group-tours'] .ty-intro-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.625rem; line-height: 1.2; }
+body[data-page='luxury-tours'] .ty-journey-subtitle { font-family: var(--font-tight); font-weight: 400; font-size: 1.375rem; line-height: 1.2; }
+body[data-page='small-group-tours'] .ty-journey-text { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.7; }
+body[data-page='luxury-tours'] .ty-journey-title { font-family: sans-serif; font-weight: 500; font-size: 1.375rem; line-height: 1.2; }
+body[data-page='honeymoon-tours'] .ty-journeys-lead { font-family: var(--font-sans); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+body[data-page='luxury-tours'] .ty-journeys-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+body[data-page='small-group-tours'] .ty-journeys-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.875rem; line-height: 1.2; }
+body[data-page='tours/coach-tours'] .ty-list-point-text { font-family: var(--font-sans); font-weight: 300; font-size: 1rem; line-height: 1.5; }
+body[data-page='tours/coach-tours'] .ty-list-point-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+body[data-page='honeymoon-tours'] .ty-packages-lead { font-family: var(--font-sans); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+body[data-page='luxury-tours'] .ty-packages-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+body[data-page='group-tours'] .ty-point-text { font-family: var(--font-manrope); font-weight: 700; font-size: 0.75rem; line-height: 1.2; }
+body[data-page='luxury-tours'] .ty-point-text { font-family: sans-serif; font-weight: 400; font-size: 0.75rem; line-height: 1.2; }
+body[data-page='group-tours'] .ty-point-text-b { font-family: var(--font-manrope); font-weight: 700; font-size: 0.9375rem; line-height: 1.2; }
+body[data-page='honeymoon-tours'] .ty-point-text-b { font-family: var(--font-manrope); font-weight: 400; font-size: 0.75rem; line-height: 1.2; }
+body[data-page='luxury-tours'] .ty-point-text-b { font-family: sans-serif; font-weight: 400; font-size: 0.9375rem; line-height: 1.2; }
+body[data-page='group-tours'] .ty-point-title { font-family: var(--font-manrope); font-weight: 900; font-size: 0.875rem; line-height: 1.2; }
+body[data-page='luxury-tours'] .ty-point-title { font-family: sans-serif; font-weight: 600; font-size: 0.875rem; line-height: 1.2; }
+body[data-page='group-tours'] .ty-point-title-b { font-family: var(--font-manrope); font-weight: 900; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='honeymoon-tours'] .ty-point-title-b { font-family: var(--font-manrope); font-weight: 600; font-size: 0.9375rem; line-height: 1.2; }
+body[data-page='luxury-tours'] .ty-point-title-b { font-family: sans-serif; font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+body[data-page='testimonials'] .ty-review-name { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+body[data-page='testimonials'] .ty-review-quote { font-family: sans-serif; font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+body[data-page='group-tours'] .ty-reviews-rating { font-family: var(--font-sans); font-weight: 400; font-size: 0.75rem; line-height: 1.2; }
+body[data-page='why-us'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='group-tours'] .ty-reviews-title { font-family: var(--font-serif); font-weight: 900; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='about'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='testimonials'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='contact'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='blogs'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; }
+body[data-page='home'] .ty-ticker { font-family: var(--font-tight); font-weight: 300; font-size: 1rem; line-height: 1.35; }
+body[data-page='home'] .ty-trust-text { font-family: var(--font-sans); font-weight: 300; font-size: 0.8125rem; line-height: 1.5; }
+body[data-page='home'] .ty-trust-title { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+
+@media (min-width: 40rem) {
+    body[data-page='home'] .ty-articles-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/self-drive'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/chauffeur-driven'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/coach-tours'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='why-us'] .ty-articles-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='about'] .ty-articles-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='group-tours'] .ty-compare-col { font-family: var(--font-manrope); font-weight: 900; font-size: 1.875rem; line-height: 1.2; }
+    body[data-page='honeymoon-tours'] .ty-compare-col { font-family: var(--font-manrope); font-weight: 800; font-size: 1.875rem; line-height: 1.2; }
+    body[data-page='luxury-tours'] .ty-compare-col { font-family: sans-serif; font-weight: 800; font-size: 1.875rem; line-height: 1.2; }
+    body[data-page='small-group-tours'] .ty-compare-eyebrow { font-family: var(--font-manrope); font-weight: 600; font-size: 0.875rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-compare-eyebrow-b { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-compare-lead { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.4; }
+    body[data-page='honeymoon-tours'] .ty-compare-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.4; }
+    body[data-page='luxury-tours'] .ty-compare-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.4; }
+    body[data-page='group-tours'] .ty-compare-title { font-family: var(--font-serif); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='contact'] .ty-counter-label { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.2; }
+    body[data-page='contact'] .ty-counters-title { font-family: var(--font-sans); font-weight: 400; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='faqs'] .ty-faq-a p { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-faq-q { font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='escorted-tours'] .ty-faqs-lead { font-family: var(--font-manrope); font-weight: 500; font-size: 1.0625rem; line-height: 1.647; }
+    body[data-page='honeymoon-tours'] .ty-faqs-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1.0625rem; line-height: 1.647; }
+    body[data-page='group-tours'] .ty-faqs-title { font-family: var(--font-serif); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='small-group-tours'] .ty-faqs-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/coach-tours'] .ty-feature-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='honeymoon-tours'] .ty-feature-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='luxury-tours'] .ty-feature-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='tours/coach-tours'] .ty-feature-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='private-tours'] .ty-feature-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='home'] .ty-hero-accent { font-family: var(--font-display); font-weight: 700; font-size: 2.375rem; line-height: 1.2; }
+    body[data-page='why-us'] .ty-hero-accent { font-family: var(--font-sans); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+    body[data-page='home'] .ty-hero-badge { font-family: var(--font-sans); font-weight: 600; font-size: 0.875rem; line-height: 1.2; }
+    body[data-page='contact'] .ty-hero-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.3; }
+    body[data-page='tours/self-drive'] .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.375rem; line-height: 1.2; }
+    body[data-page='tours/chauffeur-driven'] .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.375rem; line-height: 1.2; }
+    body[data-page='tours/coach-tours'] .ty-hero-sub { font-family: var(--font-sans); font-weight: 600; font-size: 1.375rem; line-height: 1.2; }
+    body[data-page='home'] .ty-hero-title { font-family: var(--font-display); font-weight: 800; font-size: 2.75rem; line-height: 1.2; }
+    body[data-page='tours/self-drive'] .ty-hero-title { font-family: var(--font-sans); font-weight: 800; font-size: 2.75rem; line-height: 1.2; }
+    body[data-page='why-us'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.75rem; line-height: 1.2; }
+    body[data-page='meet-our-team'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 3.4375rem; line-height: 1.2; }
+    body[data-page='testimonials'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.75rem; line-height: 1.2; }
+    body[data-page='faqs'] .ty-hero-title { font-family: var(--font-sans); font-weight: 600; font-size: 3.75rem; line-height: 1.2; }
+    body[data-page='blogs'] .ty-hero-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.75rem; line-height: 1.2; }
+    body[data-page='luxury-tours'] .ty-intro-bullet { font-family: sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.2; }
+    body[data-page='tours/self-drive'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='tours/chauffeur-driven'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='tours/coach-tours'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='why-us'] .ty-intro-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='honeymoon-tours'] .ty-intro-text { font-family: var(--font-manrope); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='luxury-tours'] .ty-intro-text { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='tours/self-drive'] .ty-intro-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/chauffeur-driven'] .ty-intro-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/coach-tours'] .ty-intro-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='why-us'] .ty-intro-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.1875rem; line-height: 1.2; }
+    body[data-page='group-tours'] .ty-intro-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='luxury-tours'] .ty-journey-subtitle { font-family: var(--font-tight); font-weight: 400; font-size: 0.875rem; line-height: 1.2; }
+    body[data-page='small-group-tours'] .ty-journey-text { font-family: var(--font-sans); font-weight: 400; font-size: 0.9375rem; line-height: 1.7; }
+    body[data-page='luxury-tours'] .ty-journey-title { font-family: sans-serif; font-weight: 500; font-size: 1.3125rem; line-height: 1.2; }
+    body[data-page='honeymoon-tours'] .ty-journeys-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='luxury-tours'] .ty-journeys-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='small-group-tours'] .ty-journeys-title { font-family: var(--font-serif); font-weight: 500; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='tours/coach-tours'] .ty-list-point-text { font-family: var(--font-sans); font-weight: 300; font-size: 1rem; line-height: 1.5; }
+    body[data-page='tours/coach-tours'] .ty-list-point-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+    body[data-page='honeymoon-tours'] .ty-packages-lead { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+    body[data-page='luxury-tours'] .ty-packages-lead { font-family: sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-point-text { font-family: var(--font-manrope); font-weight: 700; font-size: 0.9375rem; line-height: 1.5; }
+    body[data-page='luxury-tours'] .ty-point-text { font-family: sans-serif; font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-point-text-b { font-family: var(--font-manrope); font-weight: 700; font-size: 0.9375rem; line-height: 1.5; }
+    body[data-page='honeymoon-tours'] .ty-point-text-b { font-family: var(--font-manrope); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+    body[data-page='luxury-tours'] .ty-point-text-b { font-family: sans-serif; font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-point-title { font-family: var(--font-manrope); font-weight: 900; font-size: 1rem; line-height: 1.2; }
+    body[data-page='luxury-tours'] .ty-point-title { font-family: sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.2; }
+    body[data-page='group-tours'] .ty-point-title-b { font-family: var(--font-manrope); font-weight: 900; font-size: 1rem; line-height: 1.2; }
+    body[data-page='honeymoon-tours'] .ty-point-title-b { font-family: var(--font-manrope); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+    body[data-page='luxury-tours'] .ty-point-title-b { font-family: sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.2; }
+    body[data-page='testimonials'] .ty-review-name { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+    body[data-page='testimonials'] .ty-review-quote { font-family: sans-serif; font-weight: 400; font-size: 0.9375rem; line-height: 1.5; }
+    body[data-page='group-tours'] .ty-reviews-rating { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.2; }
+    body[data-page='why-us'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='group-tours'] .ty-reviews-title { font-family: var(--font-serif); font-weight: 900; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='about'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='testimonials'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='contact'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='blogs'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
+    body[data-page='home'] .ty-ticker { font-family: var(--font-tight); font-weight: 300; font-size: 1.125rem; line-height: 1.2; }
+    body[data-page='home'] .ty-trust-text { font-family: var(--font-sans); font-weight: 300; font-size: 0.8125rem; line-height: 1.5; }
+    body[data-page='home'] .ty-trust-title { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+}
+
+/* Package pages and articles */
+body[data-page^='packages/'] .ty-reviews-title { font-family: var(--font-sans); font-weight: 500; font-size: 1.875rem; line-height: 1.2; }
+body[data-page^='packages/'] .ty-card-more { font-family: var(--font-sans); font-weight: 700; font-size: .875rem; }
+@media (max-width: 22.4375rem) { body[data-page^='packages/'] .ty-fact-value { font-size: 1.25rem; } }
+.ty-article-meta time { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+@media (min-width: 40rem) { body[data-page^='packages/'] .ty-reviews-title { font-size: 2.5rem; } }

@@ -1,0 +1,10 @@
+@extends('layouts.app')
+@section('flush_footer', '1')
+
+@section('content')
+@include('partials.fr.survey-hero', ['title' => 'Testimonials', 'lead' => 'See what travelers from around the world are saying about their France adventures with us.', 'design' => 'hero-testimonials'])
+@include('partials.fr.reviews', ['testimonials' => $testimonials])
+@include('partials.fr.booking')
+@include('partials.fr.partners')
+@include('partials.fr.cta')
+@endsection
