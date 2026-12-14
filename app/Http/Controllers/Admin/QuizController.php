@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\QuizOption;
 use App\Models\QuizStep;
+use App\Support\Versioning\History;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -41,6 +42,13 @@ class QuizController extends AdminController
             'options.*.sort' => ['nullable', 'integer', 'min:0'],
         ]);
 
+        History::track($step, fn () => $this->write($request, $step, $data));
+
+        return back()->with('status', 'Step "'.Str::limit($step->question, 40).'" saved.');
+    }
+
+    private function write(Request $request, QuizStep $step, array $data): void
+    {
         $step->update(['question' => $data['question'], 'type' => $data['type'], 'sort' => $data['sort'] ?? 0, 'is_active' => $request->boolean('is_active')]);
 
         $keep = [];
@@ -57,14 +65,12 @@ class QuizController extends AdminController
             $keep[] = $opt->id;
         }
         $step->options()->whereNotIn('id', $keep)->delete();
-
-        return back()->with('status', 'Step "'.Str::limit($step->question, 40).'" saved.');
     }
 
     public function destroy(QuizStep $step)
     {
         $step->delete();
 
-        return back()->with('status', 'Step deleted.');
+        return back()->with('status', 'Step moved to Trash.');
     }
 }

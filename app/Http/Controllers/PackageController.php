@@ -56,7 +56,6 @@ class PackageController extends Controller
 
         return view('packages.show', [
             'package' => $package,
-            'related' => Package::published()->where('id', '!=', $package->id)->where('tour_type_id', $package->tour_type_id)->with(['tourType', 'destination', 'images'])->take(3)->get(),
             'seo' => Seo::make($package->seo_title ?: $package->title, $package->meta_description ?: $package->summary, [
                 'image' => $package->og_image ?: $package->coverPath(), 'noindex' => $package->noindex, 'type' => 'article',
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Packages', 'url' => route('packages.index')], ['name' => $package->title, 'url' => $package->url()]],

@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Cache;
 /** A script, style or HTML block an administrator injects into the public pages (Admin > Header & Footer). */
 class CodeSnippet extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     public const CACHE_KEY = 'code_snippets.active';
 
@@ -27,6 +28,7 @@ class CodeSnippet extends Model
         $flush = fn () => Cache::forget(self::CACHE_KEY);
         static::saved($flush);
         static::deleted($flush);
+        static::restored($flush);
     }
 
     /** Page paths from the "pages" box, normalised to "/path" (the home page is "/"). */

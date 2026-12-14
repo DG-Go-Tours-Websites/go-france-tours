@@ -37,6 +37,7 @@ Check each is true before running ads:
 Terms and Privacy are the source's text with other-brand wording replaced. They and the consent text need legal review for this company; bump the terms version (`2026-12-france-draft-1`) when they change.
 
 ## Content gaps
+- Team Facebook buttons: the source links all five to facebook.com/gonewzealandtourstravel (a New Zealand page). Copied as is; confirm the right address (Admin > Team).
 - Team: five names and roles from the source, which has no bios or photos for them. Shaun Liszek and Maria O'Connor were left out.
 - Destination and travel style pages have names but no descriptions, "highlight places" or FAQs (the source has none). Add them in the admin.
 - Package destinations were matched from the itinerary text; most are Paris. Check them in Admin > Packages.

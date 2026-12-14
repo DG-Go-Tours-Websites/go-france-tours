@@ -17,7 +17,7 @@ class SourcePagesTest extends TestCase
     {
         $this->seedContent();
 
-        $this->get('/private-tours')->assertOk()->assertSeeInOrder(['Best Value Private Tours in France', 'Experience France on Your Terms', 'Paris Highlights', 'Frequently Asked Questions'])
+        $this->get('/private-tours')->assertOk()->assertSeeInOrder(['Best Value <em>Private Tours</em> in France', 'Experience France on Your Terms', 'Paris Highlights', 'Frequently Asked Questions'], false)
             ->assertSee('"@type":"FAQPage"', false)->assertDontSee('Coach Travel</h2>', false);
     }
 

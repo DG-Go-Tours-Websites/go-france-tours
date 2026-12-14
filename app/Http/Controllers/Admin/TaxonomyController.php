@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
+use App\Support\Versioning\History;
 use Illuminate\Database\Eloquent\Model;
 
 /** Shared CRUD for tour types, destinations and travel styles (they feed the package filters, menus and landing pages). */
@@ -72,12 +73,12 @@ abstract class TaxonomyController extends AdminController
 
     protected function destroy_(Model $item)
     {
-        if ($item->packages()->exists()) {
-            return back()->withErrors(['delete' => "This {$this->label} is used by packages. Move or delete those packages first."]);
+        if ($item->packages()->withTrashed()->exists()) {
+            return back()->withErrors(['delete' => "This {$this->label} is used by packages (check the Trash too). Move or delete those packages first."]);
         }
         $item->delete();
 
-        return redirect()->route($this->routeBase.'.index')->with('status', "{$this->label} deleted.");
+        return redirect()->route($this->routeBase.'.index')->with('status', "{$this->label} moved to Trash.");
     }
 
     protected function extraFields(): array
@@ -85,7 +86,7 @@ abstract class TaxonomyController extends AdminController
         return $this->extra ?: ($this->hasIcon ? ['icon', 'highlights', 'inclusions'] : []);
     }
 
-    private function save(Request $request, Model $item): void
+    public function save(Request $request, Model $item): void
     {
         $this->stripBrandFromSeoTitle($request);
         $data = $request->validate([
@@ -100,11 +101,16 @@ abstract class TaxonomyController extends AdminController
             'tagline' => ['nullable', 'string', 'max:120'],
             'places' => ['nullable', 'string', 'max:3000'],
             'package_ids' => ['nullable', 'array'],
-            'package_ids.*' => ['integer', 'exists:packages,id'],
+            'package_ids.*' => ['integer', 'exists:packages,id,deleted_at,NULL'],
             'seo_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:320'],
         ] + $this->imageRules());
 
+        History::track($item, fn () => $this->write($request, $item, $data));
+    }
+
+    private function write(Request $request, Model $item, array $data): void
+    {
         $item->fill([
             'name' => $data['name'],
             'slug' => $this->slug($this->model, $data['slug'] ?? null, $data['name'], $item->id),
@@ -126,9 +132,9 @@ abstract class TaxonomyController extends AdminController
             if ($this->packagePicker === 'featured') {
                 // packages whose main destination is this one are listed anyway, so only store the extra ones
                 $own = \App\Models\Package::where('destination_id', $item->id)->pluck('id')->all();
-                $item->featuredPackages()->sync(array_values(array_diff($ids, $own)));
+                $item->featuredPackages()->sync(array_merge(array_values(array_diff($ids, $own)), $item->featuredPackages()->onlyTrashed()->pluck('packages.id')->all()));
             } else {
-                $item->packages()->sync($ids);
+                $item->packages()->sync(array_merge($ids, $item->packages()->onlyTrashed()->pluck('packages.id')->all()));
             }
         }
     }

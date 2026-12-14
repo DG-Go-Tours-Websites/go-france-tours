@@ -25,7 +25,7 @@ class QuizSeeder extends Seeder
         ];
 
         foreach ($steps as $n => [$key, $question, $type, $options]) {
-            $step = QuizStep::updateOrCreate(['key' => $key], ['question' => $question, 'type' => $type, 'sort' => $n, 'is_active' => true]);
+            $step = QuizStep::withTrashed()->updateOrCreate(['key' => $key], ['question' => $question, 'type' => $type, 'sort' => $n, 'is_active' => true]);
             if ($step->options()->exists()) {
                 continue;
             }

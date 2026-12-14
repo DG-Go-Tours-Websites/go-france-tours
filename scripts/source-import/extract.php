@@ -48,9 +48,12 @@ function dom(string $html): DOMXPath
     return new DOMXPath($d);
 }
 
+/** Stands in for <br> on package pages: textContent would otherwise glue the two lines into one word. */
+const BR = "\u{E000}";
+
 function clean(?string $s): string
 {
-    return trim(preg_replace('/[\s\x{00a0}]+/u', ' ', html_entity_decode((string) $s, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    return trim(preg_replace('/[\s\x{00a0}]+/u', ' ', html_entity_decode(str_replace(BR, ' ', (string) $s), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 }
 
 /** Upload URL -> "src:YYYY/MM/file" (the importer downloads it once). */
@@ -138,7 +141,7 @@ $packages = [];
 
 foreach (api('package') as $p) {
     $slug = $p['slug'];
-    $x = dom(fetch(SITE."/package/$slug/", "pkg-$slug.html"));
+    $x = dom(preg_replace('~<br\b[^>]*>~i', BR, fetch(SITE."/package/$slug/", "pkg-$slug.html")));
     $card = $cards[$slug] ?? [];
     $all = implode("\n", texts($x, '//body//text()[not(ancestor::script) and not(ancestor::style)]'));
     preg_match('/Duration\n(\d+) Days? ?\/ ?(\d+) Nights?/i', $all, $dur);
@@ -159,9 +162,14 @@ foreach (api('package') as $p) {
     foreach ($x->query('.//li['.cls('dce-acf-repeater-item').']', $tab(1)) as $li) {
         $fields = $x->query('.//*[contains(@data-widget_type,"dyncontel-acf")]', $li);
         $body = $x->query('(.//*[contains(@data-widget_type,"dyncontel-acf")])[last()]', $li)->item(0);
-        $paras = texts($x, './/p|.//li', $body) ?: texts($x, '.', $body);
+        // paragraphs are separated by a blank line; a <br> inside one is a single new line
+        $paras = [];
+        foreach ($x->query('.//p|.//li', $body)->length ? $x->query('.//p|.//li', $body) : [$body] as $node) {
+            $lines = array_filter(array_map('clean', explode(BR, (string) $node?->textContent)), 'strlen');
+            $lines && $paras[] = implode("\n", $lines);
+        }
         $head = $x->query('.//*['.cls('custom-font').']', $li)->item(0);
-        $itinerary[] = ['title' => clean($head?->textContent), 'body' => implode("\n", $paras), 'images' => array_slice(bg($x, $li), 0, 2)];
+        $itinerary[] = ['title' => clean($head?->textContent), 'body' => implode("\n\n", $paras), 'images' => array_slice(bg($x, $li), 0, 2)];
     }
 
     $highlights = [];
@@ -184,7 +192,7 @@ foreach (api('package') as $p) {
     $overnightNote = clean(implode(' ', array_unique(array_merge($note, array_filter(texts($x, './/p[not(ancestor::li)]', $tab(3)))))));
 
     $includes = [];
-    foreach ($x->query('.//h2|.//h3|.//h4|.//h5|.//h6|.//strong[not(ancestor::li)]|.//p[not(ancestor::li)]|.//li', $tab(4)) as $n) {
+    foreach ($x->query('.//h2|.//h3|.//h4|.//h5|.//h6|.//strong[not(ancestor::li) and not(ancestor::p)]|.//p[not(ancestor::li)]|.//li', $tab(4)) as $n) {
         $t = clean($n->textContent);
         if ($t === '' || $t === 'Package Includes' || end($includes) === $t) {
             continue;

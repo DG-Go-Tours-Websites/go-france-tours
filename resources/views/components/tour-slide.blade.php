@@ -8,12 +8,7 @@
 <li {{ $attributes->merge(['class' => 'tour-slide']) }}>
     <div class="relative h-[240px] shrink-0 bg-brand-sky md:h-[300px]">
         <a href="{{ $p->url() }}" class="tour-slide-photo" tabindex="-1" aria-hidden="true"><x-picture :path="$p->coverPath()" alt="" sizes="(min-width: 1025px) 425px, 100vw" class="h-full w-full object-cover"/></a>
-        @if($p->discountPercent())
-            <span class="pointer-events-none absolute right-5 top-5 flex h-[31px] items-center gap-2 rounded-full bg-brand-red pl-5 pr-5 text-lg font-semibold uppercase text-white">
-                <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><path fill="currentColor" d="m12 1 2.6 2.2 3.4-.3.9 3.3 2.900 1.9-1.3 3.100 1.3 3.200-2.900 1.800-.9 3.300-3.400-.2L12 21.500l-2.600-2.2-3.400.2-.9-3.300-2.900-1.800 1.300-3.200L2.200 8.100l2.900-1.900.9-3.300 3.400.3z"/><path stroke="var(--color-brand-red)" stroke-width="1.5" stroke-linecap="round" fill="none" d="m9 15 6-7.500M9.300 8.700h.01M14.700 14h.01"/></svg>
-                {{ $p->discountPercent() }}% off
-            </span>
-        @endif
+        @if($p->discountPercent())<x-discount-badge :percent="$p->discountPercent()"/>@endif
         @if($p->booked_month)<span class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-brand-blue px-2.5 font-tight text-xs uppercase leading-[22px] text-white md:bottom-5 md:left-5">{{ $p->booked_month }} People Booked This Month</span>@endif
     </div>
     <div class="flex flex-1 flex-col p-5 text-brand-navy">
@@ -36,7 +31,7 @@
         @endif
         <div class="mt-auto pt-[25px]">
             <a href="{{ $p->url() }}" class="flex w-fit items-center gap-1.5 text-sm font-medium leading-[15px] text-brand-red hover:underline" aria-label="More info: {{ $p->title }}">More Info <x-icon name="arrow-right" class="size-3.5"/></a>
-            <button type="button" class="btn btn-primary mt-[23px] min-h-[50px] w-full rounded-none font-lexend text-xl font-semibold uppercase" data-title="Get a quote: {{ $p->title }}"
+            <button type="button" class="btn btn-primary btn-block mt-[23px] w-full font-lexend uppercase" data-title="Get a quote: {{ $p->title }}"
                     @click="$store.modal.show({form:'package_quote', packageId: {{ $p->id }}, ...$el.dataset})">Get Free Quote</button>
         </div>
     </div>

@@ -131,7 +131,7 @@
                     <button type="button" class="btn btn-outline btn-sm" @click="down(i)" aria-label="Move down">&darr;</button>
                     <button type="button" class="btn btn-outline btn-sm" @click="remove(i)">Remove</button>
                 </div>
-                <div><label class="field-label" :for="'it-b-' + i">Description</label><textarea :id="'it-b-' + i" rows="3" class="field-input" :name="'itinerary[' + i + '][body]'" x-model="d.body" maxlength="3000"></textarea></div>
+                <div><label class="field-label" :for="'it-b-' + i">Description (leave a blank line between paragraphs)</label><textarea :id="'it-b-' + i" rows="3" class="field-input" :name="'itinerary[' + i + '][body]'" x-model="d.body" maxlength="3000"></textarea></div>
             </div>
         </template>
         <button type="button" class="btn btn-outline btn-sm" @click="add({title: '', body: ''})">+ Add a day</button>

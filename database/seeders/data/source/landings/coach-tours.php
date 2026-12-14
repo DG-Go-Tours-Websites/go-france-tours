@@ -45,6 +45,7 @@ return array (
     5 => 
     array (
       'type' => 'features',
+      'layout' => 'panel',
       'title' => 'Enjoy Our Coach Tours With Round-the-Clock Support',
       'text' => 'Travel for the experience—not the logistics. Our coach tours with 24/7 support ensure total peace of mind.',
       'subtitle' => 'What Round-the-Clock Support Means for You:',
@@ -53,26 +54,31 @@ return array (
         0 => 
         array (
           'title' => 'Reliable Service',
+          'icon' => 'like1',
           'text' => 'Coaches maintained to the highest standards for comfort and safety.',
         ),
         1 => 
         array (
           'title' => 'Seamless Itineraries',
+          'icon' => 'compass',
           'text' => 'Carefully planned routes with accommodations, meals, and activities arranged for you.',
         ),
         2 => 
         array (
           'title' => 'Peace of Mind',
+          'icon' => 'handshake',
           'text' => 'Knowing that if plans shift, help is only a call away.',
         ),
         3 => 
         array (
           'title' => 'Local Expertise',
+          'icon' => 'settings',
           'text' => 'Support teams and guides who know the destinations inside out.',
         ),
         4 => 
         array (
           'title' => '24/7 Support',
+          'icon' => 'support',
           'text' => 'Assistance available any time of day, no matter where you are.',
         ),
       ),

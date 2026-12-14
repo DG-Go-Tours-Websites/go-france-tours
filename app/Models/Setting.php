@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 /** Key/value site settings with config('gofrance.defaults') fallbacks. */
 class Setting extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
 
     protected $guarded = [];
 

@@ -19,6 +19,8 @@
     $logoLight = $logo ? $logoDark : $asset('logo-white.webp');
     $solid = \Illuminate\Support\Facades\View::hasSection('solid_header');
     $minimal = $minimalHeader ?? false;
+    $aboutPage = in_array(request()->path(), ['why-us', 'meet-our-team'], true);   // "About Us" picked out on these
+    $cream = $aboutPage || request()->is('packages/*');   // the source's cream bar
     $phone = $site['phone'] ?? '';
     $phoneDisplay = $site['phone_display'] ?: $phone;
     $tel = preg_replace('/[^0-9+]/', '', $phone);
@@ -30,15 +32,15 @@
                   toggle(name) { clearTimeout(this.timer); this.menu = this.menu === name ? null : name } }"
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
         @if(! $solid) x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" @endif
-        :class="scrolled || mobile || menu ? 'bg-white text-ink shadow-md' : 'bg-transparent text-white'">
-    <div class="container-x flex items-center justify-between gap-4 transition-[padding] duration-300" :class="scrolled || mobile ? 'py-2' : 'py-3.5'">
+        :class="scrolled || mobile || menu ? '{{ $cream ? 'bg-brand-cream text-brand-blue' : 'bg-white text-ink shadow-md' }}' : 'bg-transparent text-white'">
+    <div class="container-x flex items-center justify-between gap-4 transition-[padding] duration-300" :class="scrolled || mobile ? '{{ $cream ? 'py-[9px] lg:py-4' : 'py-2' }}' : 'py-[5px] lg:py-3.5'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">
-            <img x-show="!(scrolled || mobile || menu)" @if($solid) x-cloak @endif src="{{ $logoLight }}" alt="{{ $site['brand_name'] }}" width="200" height="93" class="h-14 w-auto lg:h-[4.5rem]">
-            <img x-show="scrolled || mobile || menu" @if(! $solid) x-cloak @endif src="{{ $logoDark }}" alt="{{ $site['brand_name'] }}" width="200" height="95" class="h-14 w-auto" :class="scrolled || mobile || 'lg:h-[4.5rem]'">
+            <img x-show="!(scrolled || mobile || menu)" @if($solid) x-cloak @endif src="{{ $logoLight }}" alt="{{ $site['brand_name'] }}" width="200" height="93" class="h-[3.75rem] w-auto lg:h-[4.5rem]">
+            <img x-show="scrolled || mobile || menu" @if(! $solid) x-cloak @endif src="{{ $logoDark }}" alt="{{ $site['brand_name'] }}" width="200" height="95" class="{{ $cream ? 'h-[3.875rem]' : 'h-14' }} w-auto" :class="scrolled || mobile || 'lg:h-[4.5rem]'">
         </a>
 
         @if($minimal)
-            <button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote Now!</button>
+            <button type="button" class="btn btn-primary btn-header" @click="$store.modal.show()">Get Quote Now!</button>
         @else
             <nav class="hidden lg:flex items-center whitespace-nowrap text-[0.85rem] font-medium uppercase xl:text-base" aria-label="Main">
                 <a href="{{ route('home') }}" class="px-2 py-2 xl:px-3" :class="menu ? '' : 'hover:text-brand-gold {{ request()->routeIs('home') ? 'text-brand-gold' : '' }}'" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
@@ -74,7 +76,7 @@
                 <a href="{{ route('faqs') }}" class="px-2 py-2 xl:px-3" :class="menu ? '' : 'hover:text-brand-gold'">FAQs</a>
                 <div @mouseenter="hover('about')" @mouseleave="leave()" @focusout="$el.contains($event.relatedTarget) || (menu === 'about' && (menu = null))">
                     <span class="inline-flex items-center">
-                        <a href="{{ route('about') }}" class="py-2 pl-2 pr-0.5 xl:pl-3" :class="menu ? '' : 'hover:text-brand-gold'">About Us</a>
+                        <a href="{{ route('about') }}" class="py-2 pl-2 pr-0.5 xl:pl-3 {{ $aboutPage ? 'text-brand-peach' : '' }}" :class="menu ? '' : 'hover:text-brand-gold'">About Us</a>
                         <button type="button" class="py-2 pr-2 focus-visible:!opacity-100 xl:pr-3" :class="menu && (menu === 'about' ? 'text-brand-gold' : 'opacity-0')" :aria-expanded="menu === 'about'" aria-controls="menu-about" aria-label="Show the About Us menu"
                                 @click="toggle('about')"><svg class="h-1.5 w-3" viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M0 0h12L6 6z"/></svg></button>
                     </span>
@@ -95,9 +97,8 @@
                 <a href="{{ route('contact') }}" class="px-2 py-2 xl:px-3" :class="menu ? '' : 'hover:text-brand-gold'" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact Us</a>
             </nav>
 
-            <button type="button" class="lg:hidden flex shrink-0 items-center gap-2 rounded border-2 border-current py-1.5 pl-3 pr-2.5 text-xs font-bold uppercase" :aria-expanded="mobile" aria-controls="mobile-menu" @click="mobile = !mobile">
-                <span x-text="mobile ? 'Close' : 'Menu'">Menu</span>
-                <x-icon name="menu" class="size-5" x-show="!mobile"/>
+            <button type="button" class="lg:hidden grid size-8 shrink-0 place-items-center border border-current" :aria-expanded="mobile" aria-controls="mobile-menu" :aria-label="mobile ? 'Close menu' : 'Menu'" aria-label="Menu" @click="mobile = !mobile">
+                <x-icon name="menu" class="size-6" x-show="!mobile"/>
                 <x-icon name="x" class="size-5" x-show="mobile" x-cloak/>
             </button>
         @endif

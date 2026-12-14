@@ -7,11 +7,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class QuizStep extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $guarded = [];
 
     protected $casts = ['is_active' => 'boolean'];
+
+    public function versionRelations(): array
+    {
+        return ['options' => QuizOption::where('quiz_step_id', $this->id)->orderBy('sort')->orderBy('id')->get()
+            ->map(fn ($o) => ['label' => $o->label, 'icon' => $o->icon, 'sort' => (int) $o->sort, 'is_active' => (bool) $o->is_active])->all()];
+    }
 
     public function options(): HasMany
     {

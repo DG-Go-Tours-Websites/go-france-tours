@@ -10,7 +10,8 @@
     <x-admin.field name="name" label="Name" :value="$item->name" required maxlength="120"/>
     <x-admin.field name="role" label="Role" :value="$item->role" maxlength="120"/>
     <x-admin.field name="bio" label="Short bio (plain text)" type="textarea" :rows="3" :value="$item->bio" maxlength="600"/>
-    <x-admin.field name="profile" label="Full profile (opens under "Full profile" on the card; blank line = new paragraph)" type="textarea" :rows="8" :value="$item->profile" maxlength="4000" help="If left empty, the card shows only the short bio."/>
+    <x-admin.field name="profile" label="Popup text (opens with “See More”; blank line = new paragraph)" type="textarea" :rows="8" :value="$item->profile" maxlength="4000" help="If left empty, the popup shows the short bio."/>
+    <x-admin.field name="facebook_url" label="Facebook page (full address; empty = no button)" type="url" :value="$item->facebook_url" maxlength="255"/>
     <x-admin.image :current="$item->image" label="Photo (square or portrait works best)"/>
     <div class="grid gap-4 sm:grid-cols-2"><x-admin.field name="sort" label="Order" type="number" :value="$item->sort"/><x-admin.field name="is_active" label="Show on the site" type="checkbox" :value="$item->is_active"/></div>
     <div><button class="btn btn-primary">Save</button></div>

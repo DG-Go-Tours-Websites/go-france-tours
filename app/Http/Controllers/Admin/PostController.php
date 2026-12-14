@@ -41,10 +41,10 @@ class PostController extends AdminController
     {
         $post->delete();
 
-        return back()->with('status', 'Guide deleted.');
+        return back()->with('status', 'Guide moved to Trash.');
     }
 
-    private function save(Request $request, Post $post): void
+    public function save(Request $request, Post $post): void
     {
         $this->stripBrandFromSeoTitle($request);
         $d = $request->validate([

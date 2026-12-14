@@ -42,10 +42,10 @@ class SnippetController extends AdminController
     {
         $snippet->delete();
 
-        return redirect()->route('admin.snippets.index')->with('status', 'Code deleted.');
+        return redirect()->route('admin.snippets.index')->with('status', 'Code moved to Trash.');
     }
 
-    private function data(Request $request): array
+    public function data(Request $request): array
     {
         $d = $request->validate([
             'name' => ['required', 'string', 'max:120'],

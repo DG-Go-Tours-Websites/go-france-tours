@@ -62,7 +62,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('snippets', Admin\SnippetController::class)->except('show'); // Header & Footer code (administrators only)
         Route::get('maintenance', [Admin\MaintenanceController::class, 'edit'])->name('maintenance.edit');   // maintenance mode on/off (administrators only)
         Route::put('maintenance', [Admin\MaintenanceController::class, 'update'])->name('maintenance.update');
-        Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');   // who changed what and when (administrators only)
+        Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');   // who changed what and when (Editors: read only, own areas)
+        Route::get('history/{log}', [Admin\HistoryController::class, 'show'])->name('history.show');
+        Route::post('history/{log}/confirm', [Admin\HistoryController::class, 'confirm'])->name('history.confirm');   // restore: administrators only
+        Route::post('history/{log}/restore', [Admin\HistoryController::class, 'restore'])->name('history.restore');
+        Route::get('trash', [Admin\TrashController::class, 'index'])->name('trash.index');   // administrators only
+        Route::post('trash/{type}/{id}/restore', [Admin\TrashController::class, 'restore'])->whereNumber('id')->name('trash.restore');
+        Route::delete('trash/{type}/{id}', [Admin\TrashController::class, 'destroy'])->whereNumber('id')->middleware('throttle:6,1')->name('trash.destroy');
         Route::resource('users', Admin\AdminUserController::class)->except('show');
         Route::get('media', [Admin\MediaController::class, 'index'])->name('media.index');
         Route::post('media', [Admin\MediaController::class, 'store'])->name('media.store');

@@ -38,7 +38,7 @@ class TestimonialPagesTest extends TestCase
         $this->get(route('tours.show', $type->slug))->assertOk()->assertSee('Tour type review text.')->assertDontSee('General review text.')->assertDontSee('Normandy review text.');
         $this->get(route('travel-styles.show', $style->slug))->assertOk()->assertSee('Style review text.')->assertDontSee('General review text.');
 
-        foreach (['/', '/packages', '/destinations'] as $url) {
+        foreach (['/', '/destinations'] as $url) {
             $this->get($url)->assertOk()->assertSee('General review text.')->assertDontSee('Normandy review text.')->assertDontSee('Style review text.');
         }
 

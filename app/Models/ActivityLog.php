@@ -12,7 +12,7 @@ class ActivityLog extends Model
 
     /** Friendly area name per model. */
     public const TYPES = [
-        Package::class => 'Package', TourType::class => 'Tour type', Destination::class => 'Destination', Page::class => 'Page',
+        Package::class => 'Package', TourType::class => 'Tour type', Destination::class => 'Destination', TravelStyle::class => 'Travel style', Page::class => 'Page',
         Post::class => 'Travel guide', Testimonial::class => 'Testimonial', Faq::class => 'FAQ', TeamMember::class => 'Team member',
         QuizStep::class => 'Hero quiz step', QuizOption::class => 'Hero quiz option', Media::class => 'Media', AdminUser::class => 'Admin user',
         CodeSnippet::class => 'Header & Footer code', Setting::class => 'Site setting', Enquiry::class => 'Enquiry',
@@ -30,7 +30,14 @@ class ActivityLog extends Model
 
     protected $guarded = [];
 
-    protected $casts = ['changes' => 'array', 'created_at' => 'datetime'];
+    protected $casts = ['changes' => 'array', 'snapshot_before' => 'array', 'snapshot_after' => 'array', 'created_at' => 'datetime'];
+
+    /** History is append-only: nothing in the application may edit or delete an entry. */
+    protected static function booted(): void
+    {
+        static::updating(fn () => throw new \LogicException('History entries cannot be edited.'));
+        static::deleting(fn () => throw new \LogicException('History entries cannot be deleted.'));
+    }
 
     /** Records a change made by the signed-in admin user. Does nothing for public visitors, seeders and queue jobs. Never throws. */
     public static function record(string $action, ?Model $subject = null, ?array $changes = null, ?string $summary = null, ?AdminUser $actor = null): void

@@ -16,4 +16,3 @@
 @endif
 @include('partials.fr.reviews', ['title' => ! empty($testimonials->first()?->{$reviewKey}) ? 'What travelers say about '.$item->name : null])
 @if($faqs->isNotEmpty())@include('partials.fr.faqs', ['title' => $ownFaqs ? 'Questions about '.$item->name : 'Frequently Asked Questions'])@endif
-@include('partials.fr.cta')

@@ -70,17 +70,18 @@ class AdminHistoryTest extends TestCase
         $this->assertEqualsCanonicalizing(['login_failed', 'login', 'logout'], ActivityLog::pluck('action')->all());
     }
 
-    public function test_history_page_is_for_administrators_only_and_lists_entries(): void
+    public function test_history_page_lists_entries_and_editors_only_see_their_areas(): void
     {
         $admin = $this->user();
         $this->actingAs($admin, 'admin');
         Package::first()->update(['title' => 'Visible in history']);
+        Setting::put('terms_version', 'Hidden from editors');
 
         $this->get('/admin/history')->assertOk()->assertSee('Visible in history')->assertSee('Admin Person');
         $this->get('/admin/history?user=nobody@example.com')->assertOk()->assertDontSee('Visible in history');
 
         auth('admin')->logout();
         $this->actingAs($this->user('editor'), 'admin');
-        $this->get('/admin/history')->assertForbidden();
+        $this->get('/admin/history')->assertOk()->assertSee('Visible in history')->assertDontSee('Hidden from editors');
     }
 }

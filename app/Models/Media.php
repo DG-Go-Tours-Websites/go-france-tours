@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $guarded = [];
 

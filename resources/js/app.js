@@ -49,6 +49,53 @@ const captcha = {
 };
 
 /* ------------------------------------------------------------------
+ | Packages page: the sidebar boxes show and hide the server's cards, nine at a time
+ * ------------------------------------------------------------------ */
+/* Phone sliders (trust row, gallery, articles): a scroll-snap row (x-ref="row") that moves on by itself until the
+   visitor touches it. Does nothing where the row has become a grid. */
+Alpine.data('autoSlide', (every) => ({
+    timer: null,
+    init() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.timer = setInterval(() => { if (!document.hidden) this.move(1); }, every);
+        ['pointerdown', 'focusin'].forEach((type) => this.$el.addEventListener(type, () => clearInterval(this.timer), { once: true, passive: true }));
+    },
+    move(direction, byHand = false) {
+        const row = this.$refs.row;
+        const max = row.scrollWidth - row.clientWidth;
+        if (byHand) clearInterval(this.timer);
+        if (max < 5 || row.children.length < 2) return;
+        const step = row.children[1].offsetLeft - row.children[0].offsetLeft;
+        let to = row.scrollLeft + direction * step;
+        if (to > max + 5) to = 0;
+        if (to < -5) to = max;
+        row.scrollTo({ left: to, behavior: 'smooth' });
+    },
+}));
+
+Alpine.data('packageFilter', () => ({
+    types: [],
+    prices: [],
+    limit: 9,
+    matches: 0,
+    init() {
+        this.$watch('types', () => this.apply());
+        this.$watch('prices', () => this.apply());
+        this.$watch('limit', () => this.apply());
+        this.$nextTick(() => this.apply());
+    },
+    apply() {
+        let found = 0;
+        for (const card of this.$refs.list.children) {
+            const ok = (!this.types.length || this.types.includes(card.dataset.type))
+                && (!this.prices.length || this.prices.includes(card.dataset.price));
+            card.hidden = !ok || ++found > this.limit;
+        }
+        this.matches = found;
+    },
+}));
+
+/* ------------------------------------------------------------------
  | Enquiry modal (one shared form; other buttons pre-configure it)
  * ------------------------------------------------------------------ */
 Alpine.store('modal', {
@@ -278,22 +325,26 @@ document.addEventListener('DOMContentLoaded', initCarousels);
  | behaving like the source's: moves one card at a time, wraps round,
  | autoplays every 5s (paused on hover/focus, stopped once the visitor
  | uses it, off with reduced motion), swipes, one bar per package.
+ | data-loop-carousel="(media query)" limits it to matching screens
+ | (the tour type cards: phones only, a grid everywhere else).
  * ------------------------------------------------------------------ */
 function initLoopCarousels() {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('[data-loop-carousel]').forEach((root) => {
-        const view = root.querySelector('.tour-viewport');
-        const track = root.querySelector('.tour-track');
+        const view = root.querySelector('.tour-viewport, [data-loop-view]');
+        const track = root.querySelector('.tour-track, [data-loop-track]');
+        const media = root.dataset.loopCarousel ? matchMedia(root.dataset.loopCarousel) : null;
+        const on = () => !media || media.matches;
         const originals = [...track.children];
         const n = originals.length;
         if (n < 2) return;
         // a copy of the whole set on each side, so there is always a card to move onto
-        const copies = () => originals.map((li) => li.cloneNode(true));
+        const copies = () => originals.map((li) => { const c = li.cloneNode(true); c.classList.add('is-clone'); return c; });
         track.prepend(...copies());
         track.append(...copies());
         const slides = [...track.children];
         const dotsBox = root.querySelector('[data-dots]');
-        dotsBox.innerHTML = originals.map((_, k) => `<button type="button" data-to="${k}" aria-label="Go to package ${k + 1}"></button>`).join('');
+        dotsBox.innerHTML = originals.map((_, k) => `<button type="button" data-to="${k}" aria-label="Go to ${root.dataset.dotLabel || 'package'} ${k + 1}"></button>`).join('');
         const dots = [...dotsBox.children];
         root.querySelectorAll('.tour-arrow').forEach((a) => { a.hidden = false; });
         root.classList.add('is-looping');
@@ -303,6 +354,12 @@ function initLoopCarousels() {
         const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
         const step = () => slides[0].offsetWidth + gap();
         const paint = (animate, drag = 0) => {
+            if (!on()) {
+                track.style.transition = 'none';
+                track.style.transform = '';
+                slides.forEach((li) => { li.inert = false; });
+                return;
+            }
             track.style.transition = animate && !calm ? 'transform .5s ease' : 'none';
             track.style.transform = `translate3d(${drag - (n + i) * step()}px,0,0)`;
             const shown = Math.max(1, Math.round((view.clientWidth + gap()) / step()));
@@ -315,7 +372,7 @@ function initLoopCarousels() {
         const play = () => {
             clearInterval(timer);
             if (stopped || hover || focus) return;
-            timer = setInterval(() => { if (!document.hidden) move(1); }, 5000);
+            timer = setInterval(() => { if (!document.hidden && on()) move(1); }, 5000);
         };
         const used = () => { stopped = true; play(); };
 
@@ -334,7 +391,7 @@ function initLoopCarousels() {
         root.addEventListener('focusout', () => { focus = false; play(); });
 
         let from = null, dx = 0, dragged = false;
-        view.addEventListener('pointerdown', (e) => { if (e.button === 0) { from = e.clientX; dx = 0; dragged = false; } });
+        view.addEventListener('pointerdown', (e) => { if (e.button === 0 && on()) { from = e.clientX; dx = 0; dragged = false; } });
         view.addEventListener('pointermove', (e) => {
             if (from === null) return;
             dx = e.clientX - from;
@@ -357,6 +414,7 @@ function initLoopCarousels() {
         view.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
 
         new ResizeObserver(() => paint(false)).observe(view);
+        media?.addEventListener('change', () => paint(false));
         paint(false);
         play();
     });

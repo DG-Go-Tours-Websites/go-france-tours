@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Setting;
 use App\Services\Ghl\GhlClient;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SettingController extends AdminController
 {
@@ -25,7 +26,18 @@ class SettingController extends AdminController
 
     public function update(Request $request)
     {
-        $rules = $this->imageRules('logo') + $this->imageRules('favicon') + $this->imageRules('og');
+        $rules = $this->imageRules('logo') + $this->imageRules('favicon') + $this->imageRules('og') + self::rules();
+        $data = $request->validate($rules, ['gtm_id.regex' => 'The GTM ID should look like GTM-XXXXXXX.']);
+
+        DB::transaction(fn () => $this->write($request, $data));
+
+        return redirect()->route('admin.settings.edit')->with('status', 'Settings saved.');
+    }
+
+    /** Validation of the text settings. */
+    public static function rules(): array
+    {
+        $rules = [];
         foreach (self::TEXT as $key => $max) {
             $rules[$key] = ['nullable', 'string', $max];
         }
@@ -42,8 +54,12 @@ class SettingController extends AdminController
                 }
             }
         }];
-        $data = $request->validate($rules, ['gtm_id.regex' => 'The GTM ID should look like GTM-XXXXXXX.']);
 
+        return $rules;
+    }
+
+    private function write(Request $request, array $data): void
+    {
         foreach (array_keys(self::TEXT) as $key) {
             // A blank brand/company name would break the consent text: keep the previous value.
             if (in_array($key, ['brand_name', 'company_name'], true) && blank($data[$key] ?? null)) {
@@ -55,7 +71,5 @@ class SettingController extends AdminController
         foreach (['logo' => 'logo', 'favicon' => 'favicon', 'og' => 'default_og_image'] as $field => $key) {
             Setting::put($key, $this->handleImage($request, $field, Setting::get($key)));
         }
-
-        return redirect()->route('admin.settings.edit')->with('status', 'Settings saved.');
     }
 }

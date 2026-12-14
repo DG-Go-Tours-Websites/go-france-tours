@@ -41,18 +41,20 @@ class TeamController extends AdminController
     {
         $team->delete();
 
-        return back()->with('status', 'Team member deleted.');
+        return back()->with('status', 'Team member moved to Trash.');
     }
 
-    private function save(Request $request, TeamMember $m): void
+    public function save(Request $request, TeamMember $m): void
     {
         $d = $request->validate([
             'name' => ['required', 'string', 'max:120'], 'role' => ['nullable', 'string', 'max:120'],
             'bio' => ['nullable', 'string', 'max:600'], 'profile' => ['nullable', 'string', 'max:4000'], 'sort' => ['nullable', 'integer', 'min:0'],
+            'facebook_url' => ['nullable', 'url:http,https', 'max:255'],
         ] + $this->imageRules());
 
         $m->fill([
             'name' => $d['name'], 'role' => $d['role'] ?? null, 'bio' => $d['bio'] ?? null, 'profile' => $d['profile'] ?? null, 'sort' => $d['sort'] ?? 0,
+            'facebook_url' => $d['facebook_url'] ?? null,
             'is_active' => $request->boolean('is_active'), 'image' => $this->handleImage($request, 'image', $m->image),
         ])->save();
     }

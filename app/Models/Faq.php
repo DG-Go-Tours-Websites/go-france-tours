@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Faq extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /** Columns that put an FAQ on one page instead of the home page (package FAQs live inside each package). */
     public const PAGES = ['tour_type_id' => 'Tour type', 'destination_id' => 'Destination', 'travel_style_id' => 'Travel style'];
@@ -15,6 +16,12 @@ class Faq extends Model
     protected $guarded = [];
 
     protected $casts = ['is_active' => 'boolean', 'tour_type_id' => 'integer', 'destination_id' => 'integer', 'travel_style_id' => 'integer'];
+
+    /** A package's FAQ is recorded as a change to that package. */
+    public function versionRoot(): Model
+    {
+        return ($this->package_id ? Package::withTrashed()->find($this->package_id) : null) ?? $this;
+    }
 
     /** General FAQs: home page, /faqs, overview pages and any page without FAQs of its own. */
     public function scopeHome($q)

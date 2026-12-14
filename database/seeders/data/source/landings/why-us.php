@@ -26,8 +26,10 @@ return array (
       'bullets' => 
       array (
       ),
-      'button' => 'Get Quote Now!',
+      'button' => NULL,
       'image' => 'public:images/france/why-us-1.webp',
+      'flip' => true,
+      'plain' => true,
     ),
     2 => 
     array (
@@ -41,7 +43,6 @@ From romantic getaways to group travel, each trip is tailored, well-organized, a
       ),
       'button' => NULL,
       'image' => 'public:images/france/why-us-2.webp',
-      'flip' => true,
     ),
     3 => 
     array (

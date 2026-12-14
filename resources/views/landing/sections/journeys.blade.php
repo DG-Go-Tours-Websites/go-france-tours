@@ -16,9 +16,9 @@
                         <ul class="mt-4 space-y-1.5 text-sm">
                             @foreach($c['points'] as $point)<li class="ty-journey-point flex gap-2"><x-icon name="check" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $point }}</li>@endforeach
                         </ul>
-                        <div class="mt-auto pt-5">
-                            <button type="button" class="btn btn-primary w-full" data-title="Get a quote: {{ $c['title'] }}" data-prefill="Interested in: {{ $c['title'] }}." @click="$store.modal.show({...$el.dataset})">Get a Quote</button>
-                            <button type="button" class="btn btn-outline-red mt-2 w-full" data-title="Ask us a question" data-prefill="Question about {{ $c['title'] }}: " @click="$store.modal.show({...$el.dataset})">Ask Us A Question</button>
+                        <div class="mt-auto flex flex-wrap items-center justify-between gap-y-2 pt-5">
+                            <button type="button" class="btn btn-primary btn-journey" data-title="Get a quote: {{ $c['title'] }}" data-prefill="Interested in: {{ $c['title'] }}." @click="$store.modal.show({...$el.dataset})">Get a Quote</button>
+                            <button type="button" class="btn btn-outline-red btn-ask" data-title="Ask us a question" data-prefill="Question about {{ $c['title'] }}: " @click="$store.modal.show({...$el.dataset})">Ask Us A Question</button>
                         </div>
                     </div>
                 </li>

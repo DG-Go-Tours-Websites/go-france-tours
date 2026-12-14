@@ -6,7 +6,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class AdminUser extends Authenticatable
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
 
     public const ROLE_ADMIN = 'admin';
 
@@ -46,7 +46,8 @@ class AdminUser extends Authenticatable
         if ($this->isAdministrator()) {
             return true;
         }
-        if (in_array($routeName, ['admin.dashboard', 'admin.logout'], true)) {
+        // History is read-only for Editors: its restore routes and the Trash stay closed to them
+        if (in_array($routeName, ['admin.dashboard', 'admin.logout', 'admin.history.index', 'admin.history.show'], true)) {
             return true;
         }
         $parts = explode('.', (string) $routeName);

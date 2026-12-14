@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TourType extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $guarded = [];
 

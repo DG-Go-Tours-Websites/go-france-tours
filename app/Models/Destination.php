@@ -7,11 +7,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Destination extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $guarded = [];
 
     protected $casts = ['is_active' => 'boolean'];
+
+    public function versionRelations(): array
+    {
+        return ['featured_packages' => \Illuminate\Support\Facades\DB::table('destination_package')->where('destination_id', $this->id)->orderBy('package_id')->pluck('package_id')->all()];
+    }
 
     public function packages(): HasMany
     {

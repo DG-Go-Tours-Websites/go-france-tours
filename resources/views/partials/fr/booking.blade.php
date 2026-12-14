@@ -15,7 +15,7 @@
                 ['Flexible Payment Options', 'Multiple payment choices to suit every traveler in your group.', '#4CC9F0', 'bg-[#4cc9f0]/10 border-[#4cc9f0]/25',
                     '<rect x="2" y="5" width="18" height="13" rx="2"/><path d="M2 10h18"/><path d="M6 15h2M10 15h4"/>'],
             ] as $i => [$title, $text, $colour, $badge, $icon])
-                <li class="flex min-h-[250px] w-[85%] shrink-0 snap-center flex-col justify-center gap-5 rounded border-[0.5px] border-booking-ink/10 px-[25.6px] pt-[28.8px] pb-8 text-left shadow-[0_0_10px_0_rgb(0_48_73/0.08)] md:min-h-0 md:w-auto md:justify-start {{ $i === 0 ? 'bg-brand-blue text-white' : 'bg-white' }}">
+                <li class="flex min-h-[250px] w-full shrink-0 sm:w-[85%] snap-center flex-col justify-center gap-5 rounded border-[0.5px] border-booking-ink/10 px-[25.6px] pt-[28.8px] pb-8 text-left shadow-[0_0_10px_0_rgb(0_48_73/0.08)] md:min-h-0 md:w-auto md:justify-start {{ $i === 0 ? 'bg-brand-blue text-white' : 'bg-white' }}">
                     <span class="grid size-12 shrink-0 place-items-center rounded-full border-[0.5px] {{ $badge }}">
                         <svg viewBox="0 0 22 22" class="size-[22px]" fill="none" stroke="{{ $colour }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{!! $icon !!}</svg>
                     </span>

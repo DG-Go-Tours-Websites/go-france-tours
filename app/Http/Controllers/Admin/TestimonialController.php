@@ -43,17 +43,17 @@ class TestimonialController extends AdminController
     {
         $testimonial->delete();
 
-        return back()->with('status', 'Testimonial deleted.');
+        return back()->with('status', 'Testimonial moved to Trash.');
     }
 
-    private function data(Request $request): array
+    public function data(Request $request): array
     {
         $d = $request->validate([
             'name' => ['required', 'string', 'max:100'], 'location' => ['nullable', 'string', 'max:100'], 'source' => ['nullable', 'string', 'max:100'],
             'quote' => ['required', 'string', 'max:1000'], 'sort' => ['nullable', 'integer', 'min:0'],
-            'destination_id' => ['nullable', 'integer', 'exists:destinations,id'],
-            'tour_type_id' => ['nullable', 'integer', 'exists:tour_types,id'],
-            'travel_style_id' => ['nullable', 'integer', 'exists:travel_styles,id'],
+            'destination_id' => ['nullable', 'integer', 'exists:destinations,id,deleted_at,NULL'],
+            'tour_type_id' => ['nullable', 'integer', 'exists:tour_types,id,deleted_at,NULL'],
+            'travel_style_id' => ['nullable', 'integer', 'exists:travel_styles,id,deleted_at,NULL'],
         ]);
 
         foreach (Testimonial::LINKS as $col) {

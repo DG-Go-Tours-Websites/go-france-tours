@@ -8,6 +8,7 @@ use App\Models\Package;
 use App\Models\PackageImage;
 use App\Models\TourType;
 use App\Services\ImageService;
+use App\Support\Versioning\History;
 use Illuminate\Http\Request;
 
 class PackageController extends AdminController
@@ -64,6 +65,7 @@ class PackageController extends AdminController
     public function bulk(Request $request, string $action)
     {
         $ids = $request->validate(['ids' => ['required', 'array', 'min:1'], 'ids.*' => ['integer']], ['ids.required' => 'Tick at least one package first.'])['ids'];
+        abort_if($action === 'restore' && $request->user('admin')->isEditor(), 403, 'Only Administrators can restore.');
         $packages = Package::withTrashed()->whereIn('id', $ids);
 
         $changes = [
@@ -99,6 +101,15 @@ class PackageController extends AdminController
         $copy->slug = $this->slug(Package::class, $package->slug.'-copy', 'package-copy');
         $copy->is_published = false;
         $copy->is_featured = false;
+        History::track($copy, function () use ($package, $copy) {
+            $this->copyInto($package, $copy);
+        });
+
+        return redirect()->route('admin.packages.edit', $copy)->with('status', 'Duplicated as an unpublished draft.');
+    }
+
+    private function copyInto(Package $package, Package $copy): void
+    {
         $copy->save();
         $copy->travelStyles()->sync($package->travelStyles()->pluck('travel_styles.id'));
         $copy->featuredDestinations()->sync($package->featuredDestinations()->pluck('destinations.id'));
@@ -108,16 +119,13 @@ class PackageController extends AdminController
         foreach ($package->faqs as $faq) {
             Faq::create(['package_id' => $copy->id, 'question' => $faq->question, 'answer' => $faq->answer, 'sort' => $faq->sort]);
         }
-
-        return redirect()->route('admin.packages.edit', $copy)->with('status', 'Duplicated as an unpublished draft.');
     }
 
     public function reorder(Request $request)
     {
         foreach ((array) $request->input('sort', []) as $id => $n) {
-            Package::whereKey($id)->update(['sort' => (int) $n]);
+            Package::find($id)?->update(['sort' => (int) $n]);   // one by one, so each move is recorded in the History
         }
-        \App\Models\ActivityLog::record('updated', null, null, 'Changed the order of the packages');
 
         return back()->with('status', 'Order saved.');
     }
@@ -134,17 +142,18 @@ class PackageController extends AdminController
         ];
     }
 
-    private function save(Request $request, Package $package): void
+    /** Public because restoring a version goes through this same validation. */
+    public function save(Request $request, Package $package): void
     {
         $rules = [
             'title' => ['required', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:150'],
-            'tour_type_id' => ['required', 'exists:tour_types,id'],
-            'destination_id' => ['nullable', 'exists:destinations,id'],
+            'tour_type_id' => ['required', 'exists:tour_types,id,deleted_at,NULL'],
+            'destination_id' => ['nullable', 'exists:destinations,id,deleted_at,NULL'],
             'travel_styles' => ['nullable', 'array'],
-            'travel_styles.*' => ['integer', 'exists:travel_styles,id'],
+            'travel_styles.*' => ['integer', 'exists:travel_styles,id,deleted_at,NULL'],
             'featured_destinations' => ['nullable', 'array'],
-            'featured_destinations.*' => ['integer', 'exists:destinations,id'],
+            'featured_destinations.*' => ['integer', 'exists:destinations,id,deleted_at,NULL'],
             'nights' => ['required', 'integer', 'min:1', 'max:60'],
             'price_from' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
             'price_was' => ['nullable', 'numeric', 'min:0', 'max:1000000', function ($attr, $value, $fail) use ($request) {
@@ -159,15 +168,15 @@ class PackageController extends AdminController
             'summary' => ['nullable', 'string', 'max:500'],
             'description' => ['nullable', 'string', 'max:50000'],
             'highlights' => ['nullable', 'array', 'max:30'],
-            'highlights.*.image2' => ['nullable', 'string', 'max:255', 'exists:media,path'],
+            'highlights.*.image2' => ['nullable', 'string', 'max:255', 'exists:media,path,deleted_at,NULL'],
             'overnights' => ['nullable', 'string', 'max:3000'],
             'overnight_note' => ['nullable', 'string', 'max:500'],
             'booked_total' => ['nullable', 'string', 'max:12'],
             'booked_month' => ['nullable', 'integer', 'min:0', 'max:100000'],
-            'map_image' => ['nullable', 'string', 'max:255', 'exists:media,path'],
+            'map_image' => ['nullable', 'string', 'max:255', 'exists:media,path,deleted_at,NULL'],
             'highlights.*.title' => ['nullable', 'string', 'max:150'],
             'highlights.*.text' => ['nullable', 'string', 'max:1500'],
-            'highlights.*.image' => ['nullable', 'string', 'max:255', 'exists:media,path'],
+            'highlights.*.image' => ['nullable', 'string', 'max:255', 'exists:media,path,deleted_at,NULL'],
             'inclusions' => ['nullable', 'string', 'max:5000'],
             'exclusions' => ['nullable', 'string', 'max:5000'],
             'sort' => ['nullable', 'integer', 'min:0'],
@@ -190,6 +199,11 @@ class PackageController extends AdminController
         $this->stripBrandFromSeoTitle($request);
         $data = $request->validate($rules);
 
+        History::track($package, fn () => $this->write($request, $package, $data));
+    }
+
+    private function write(Request $request, Package $package, array $data): void
+    {
         $package->fill([
             'title' => $data['title'],
             'slug' => $this->slug(Package::class, $data['slug'] ?? null, $data['title'], $package->id),
@@ -215,12 +229,14 @@ class PackageController extends AdminController
             'og_image' => $data['og_image'] ?? null,
         ])->save();
 
-        $package->travelStyles()->sync($data['travel_styles'] ?? []);
+        // links to items in the Trash are kept, so restoring them brings the link back
+        $package->travelStyles()->sync(array_merge($data['travel_styles'] ?? [], $package->travelStyles()->onlyTrashed()->pluck('travel_styles.id')->all()));
         // the main destination is always listed, so only the extra ones are stored
-        $package->featuredDestinations()->sync(array_values(array_diff(array_map('intval', $data['featured_destinations'] ?? []), [(int) $package->destination_id])));
+        $package->featuredDestinations()->sync(array_merge(array_values(array_diff(array_map('intval', $data['featured_destinations'] ?? []), [(int) $package->destination_id])),
+            $package->featuredDestinations()->onlyTrashed()->pluck('destinations.id')->all()));
 
         // FAQs: replaced wholesale
-        $package->faqs()->delete();
+        $package->faqs()->forceDelete();
         foreach (collect($data['faqs'] ?? [])->filter(fn ($f) => filled($f['question'] ?? null) && filled($f['answer'] ?? null))->values() as $i => $f) {
             Faq::create(['package_id' => $package->id, 'question' => $f['question'], 'answer' => $f['answer'], 'sort' => $i]);
         }

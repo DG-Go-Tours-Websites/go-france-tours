@@ -41,7 +41,7 @@ class ImageService
     /** Re-encode an existing Media row in place from a (higher quality) source file; paths stay the same. */
     public function regenerate(Media $media, string $sourcePath): Media
     {
-        $this->delete($media, keepRow: true);
+        $this->deleteFiles($media);
         $info = $this->encode($sourcePath, $media->path);
         $media->update($info);
 
@@ -76,13 +76,10 @@ class ImageService
         ];
     }
 
-    public function delete(Media $media, bool $keepRow = false): void
+    public function deleteFiles(Media $media): void
     {
         foreach ($media->widths as $w) {
             Storage::disk('public')->delete("{$media->path}-{$w}.webp");
-        }
-        if (! $keepRow) {
-            $media->delete();
         }
     }
 }

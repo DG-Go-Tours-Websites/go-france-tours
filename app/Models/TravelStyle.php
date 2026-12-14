@@ -8,11 +8,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 /** A way of travelling (Slow, Scenic, Luxury...). Packages can have several; each style has a page at /travel-styles/{slug}. */
 class TravelStyle extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $guarded = [];
 
     protected $casts = ['is_active' => 'boolean'];
+
+    public function versionRelations(): array
+    {
+        return ['member_packages' => \Illuminate\Support\Facades\DB::table('package_travel_style')->where('travel_style_id', $this->id)->orderBy('package_id')->pluck('package_id')->all()];
+    }
 
     public function packages(): BelongsToMany
     {

@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('flush_footer', '1')
+@if($page->slug === 'why-us') @section('solid_header', '1') @endif
 
 {{-- Landing pages copied from gofrancetours.com (tour type pages, the six campaign pages, Why Us). Content lives in
      pages.data.sections (seeded from database/seeders/data/source/landings/*.php); one partial per section type. --}}

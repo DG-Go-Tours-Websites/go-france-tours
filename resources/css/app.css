@@ -109,6 +109,7 @@
     --color-brand-red: #bf3e28;
     --color-brand-red-dark: #9e3220;
     --color-brand-blue: #3b537f;
+    --color-brand-dot: #697b9d;   /* slider bars under the home tour type cards on phones */
     --color-brand-navy: #2f4468;
     --color-brand-navy-soft: #3b537f;
     --color-brand-navy-dark: #203646;
@@ -117,6 +118,7 @@
     --color-brand-cream: #fdfaf5;
     --color-brand-charcoal: #3a3a3a;
     --color-foot-ink: #595959;
+    --color-brand-slate: #56678c;
     --color-foot-bar: #e8e0d5;
     --color-booking-ink: #003049;
     --color-booking-soft: #4a6070;
@@ -129,6 +131,14 @@
     --color-brand-star-yellow: #f4cc0b;
     --color-brand-orange: #ea9216;
     --color-brand-sky: #e6eefb;
+    /* Why Us page, as on the source: step labels, photo frames, review cards */
+    --color-brand-peach: #cc7c4e;
+    --color-brand-frost: #c7ddec;
+    --color-brand-lake: #3d7196;
+    --color-brand-review: #162937;
+    --color-brand-ink-blue: #1c2532;
+    --color-brand-slate: #728997;
+    --color-brand-rule: #cccccc;
     --color-brand-sky-light: #f3faff;
     --color-ink: #141d2e;
     --color-ink-soft: #595959;
@@ -203,9 +213,9 @@
     .btn-cream { width: 100%; max-width: 19.875rem; min-height: 4rem; background: var(--color-brand-cream); color: var(--color-brand-red); font-size: 1.5rem; font-weight: 600; }
     .btn-cream:hover { background: #fff; color: var(--color-brand-red-dark); }
     /* the quote button of the closing call to action: square, turns blue */
-    .btn-quote { width: 100%; min-height: 3.125rem; padding: .9375rem; border: 0; border-radius: 0; font-size: 1.125rem; font-weight: 600; }
+    .btn-quote { width: 100%; min-height: 3.125rem; padding: .9375rem; border: 0; border-radius: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.15; }
     .btn-quote:hover { background: var(--color-brand-blue); }
-    @media (min-width: 48rem) { .btn-quote { width: 16.25rem; font-size: 1.25rem; } }
+    @media (min-width: 48rem) { .btn-quote { width: 16.25rem; font-size: 1.25rem; line-height: 1; } }
     .btn-outline { border-color: var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
     .btn-outline:hover { background: var(--color-brand-navy); color: #fff; }
     .btn-outline-red { border-color: var(--color-brand-red); color: var(--color-brand-red); background: #fff; }
@@ -219,6 +229,19 @@
     .btn-lg { min-height: 3.25rem; padding: .85rem 2.75rem; font-size: 1.05rem; }
     /* full-width buttons of the home page tour cards */
     .btn-card { width: 100%; min-height: 3.375rem; border-radius: 5px; font-size: 1.25rem; font-weight: 600; }
+    /* Call to action sizes measured on gofrancetours.com (width x height, type). Height comes from min-height. */
+    .btn-cta { width: 17.1875rem; max-width: 100%; min-height: 3.25rem; padding: .5rem .9375rem; font-size: 1.375rem; font-weight: 600; }   /* 275x52, 22px */
+    .btn-block { min-height: 3.125rem; padding: .5rem .9375rem; border-radius: 0; font-size: 1.25rem; font-weight: 600; }   /* package cards: 50 high, 20px */
+    /* the long campaign buttons: 340x50 / 20px on phones, 410x54 / 24px from 640px */
+    .btn-campaign { width: 21.25rem; max-width: 100%; min-height: 3.125rem; padding: .5rem .9375rem; border-radius: 5px; font-size: 1.25rem; font-weight: 700; }
+    @media (min-width: 40rem) { .btn-campaign { width: 25.625rem; min-height: 3.375rem; font-size: 1.5rem; } }
+    /* campaign page header: 135x35 on phones, 145x45 from 640px */
+    .btn-header { width: 8.4375rem; min-height: 2.1875rem; padding: .25rem; font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+    @media (min-width: 40rem) { .btn-header { width: 9.0625rem; min-height: 2.8125rem; } }
+    /* journey cards: the two buttons side by side */
+    .btn-journey { width: 9.4375rem; min-height: 2.875rem; padding: .5rem; font-size: 1rem; font-weight: 600; text-transform: uppercase; }
+    @media (min-width: 40rem) { .btn-journey { width: 11.4375rem; min-height: 3.25rem; font-size: 1.375rem; } }
+    .btn-ask { width: 10.3125rem; min-height: 2.75rem; padding: .5rem 0; border-radius: .5rem; font-size: .8125rem; font-weight: 700; text-transform: uppercase; }
 
     .field-label { display: block; font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
     .field-input {
@@ -227,6 +250,12 @@
     }
     .field-input:focus { border-color: var(--color-brand-blue); outline: none; box-shadow: 0 0 0 3px rgb(59 83 127 / .3); }
     .field-input[aria-invalid='true'] { border-color: var(--color-brand-red); }
+    /* The enquiry form on a blue panel (Contact page): white labels, pale error text */
+    .form-on-blue { color: #fff; }
+    .form-on-blue label, .form-on-blue label.text-ink-soft, .form-on-blue [role='status'] { color: #fff !important; }
+    .form-on-blue label .text-brand-red { color: #ffe1db !important; }
+    .form-on-blue .field-input { color: var(--color-ink); }
+    .form-on-blue div > .field-error, .form-on-blue > form > .field-error { color: #ffe1db; }
     .field-error { color: var(--color-brand-red-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
 
     .card { background: #fff; border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(7 47 71 / .06), 0 12px 32px -20px rgb(7 47 71 / .35); overflow: hidden; }
@@ -235,6 +264,22 @@
 
     /* Home page package carousels, measured on the source: 30px between cards (two from 1024px), square slate arrows on
        the edges from 768px, flat bars underneath. Without JavaScript the row simply scrolls. */
+    /* Home tour type cards on phones: a looping slider with the next card peeking in (measured on the source:
+       280px card inset 35px, 30px gap, 20px of the next one showing, 30x4px bars). From 640px they are the grid set in the view. */
+    @media (max-width: 39.99rem) {
+        .ways-viewport { overflow-x: auto; margin-inline: 9px; padding: 0 0 6px 10px; scrollbar-width: none; }
+        .is-looping .ways-viewport { overflow: hidden; touch-action: pan-y; }
+        .ways-track { display: flex; gap: 30px; width: calc(100% - 50px); }
+        .ways-track > li { flex: 0 0 100%; min-width: 0; }
+        .ways-dots { display: flex; justify-content: center; }
+        .ways-dots button { display: grid; align-items: center; width: 42px; height: 14px; padding-inline: 6px; cursor: pointer; }
+        .ways-dots button::before { content: ''; height: 4px; background: var(--color-brand-dot); opacity: .2; }
+        .ways-dots button[aria-current="true"]::before { opacity: 1; }
+    }
+    @media (min-width: 40rem) {
+        .ways-track > .is-clone, .ways-dots { display: none !important; }
+    }
+
     .tour-carousel { position: relative; min-width: 0; display: flex; flex-direction: column; }
     .tour-viewport { overflow-x: auto; touch-action: pan-y; flex: 1; display: flex; }
     .is-looping .tour-viewport { overflow: hidden; touch-action: pan-y; }
@@ -275,6 +320,13 @@
     /* Large step numerals (01, 02, 03) */
     .step-num { font-family: var(--font-display); font-weight: 500; font-size: 3.5rem; line-height: 1; color: var(--color-brand-red); }
     [x-cloak] { display: none !important; }
+
+    /* The source's ticked checkbox in front of package highlight, overnight and inclusion lines. */
+    .pkg-tick { position: relative; padding-left: 1.8125rem; }
+    .pkg-tick::before {
+        content: ''; position: absolute; left: 0; top: calc(0.75em - 9px); width: 18px; height: 18px; border-radius: 3px;
+        background: var(--color-brand-navy-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m3 7 3 3 5-6'/%3E%3C/svg%3E") center / 18px no-repeat;
+    }
 }
 
 

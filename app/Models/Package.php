@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Package extends Model
 {
-    use \App\Concerns\LogsActivity;
+    use \App\Concerns\Versioned;
 
     use SoftDeletes;
 
@@ -22,6 +22,17 @@ class Package extends Model
         'price_was' => 'decimal:2',
         'rating' => 'decimal:1',
     ];
+
+    /** Related rows kept in the History snapshots. */
+    public function versionRelations(): array
+    {
+        return [
+            'images' => $this->hasMany(PackageImage::class)->orderBy('sort')->orderBy('id')->get()->map(fn ($i) => ['path' => $i->path, 'alt' => $i->alt, 'sort' => (int) $i->sort])->all(),
+            'faqs' => Faq::where('package_id', $this->id)->orderBy('sort')->orderBy('id')->get()->map(fn ($f) => ['question' => $f->question, 'answer' => $f->answer, 'sort' => (int) $f->sort, 'is_active' => (bool) $f->is_active])->all(),
+            'travel_styles' => \Illuminate\Support\Facades\DB::table('package_travel_style')->where('package_id', $this->id)->orderBy('travel_style_id')->pluck('travel_style_id')->all(),
+            'destinations' => \Illuminate\Support\Facades\DB::table('destination_package')->where('package_id', $this->id)->orderBy('destination_id')->pluck('destination_id')->all(),
+        ];
+    }
 
     public function tourType(): BelongsTo
     {

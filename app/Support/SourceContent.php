@@ -131,7 +131,7 @@ class SourceContent
         $i = 0;
         foreach ($types as $slug => [$name, $icon, $summary, $description, $expect]) {
             $image = $this->photo("public:images/france/type-{$slug}.webp", "{$name} tours in France");
-            $type = TourType::firstOrNew(['slug' => $slug]);
+            $type = TourType::withTrashed()->firstOrNew(['slug' => $slug]);
             if (! $type->exists || $this->refresh) {
                 $type->fill([
                     'name' => $name, 'icon' => $icon, 'summary' => $summary, 'description' => "<p>{$description}</p>",
@@ -151,7 +151,7 @@ class SourceContent
     {
         $i = 0;
         foreach (self::DESTINATIONS as $slug => [$name]) {
-            Destination::firstOrCreate(['slug' => $slug], [
+            Destination::withTrashed()->firstOrCreate(['slug' => $slug], [
                 'name' => $name, 'sort' => $i++, 'is_active' => true,
                 'seo_title' => "{$name} Tours", 'meta_description' => "France tour packages that stay in {$name}.",
             ]);
@@ -162,7 +162,7 @@ class SourceContent
     {
         $i = 0;
         foreach (self::STYLES as $slug => $name) {
-            TravelStyle::firstOrCreate(['slug' => $slug], [
+            TravelStyle::withTrashed()->firstOrCreate(['slug' => $slug], [
                 'name' => $name, 'sort' => ++$i, 'is_active' => true,
                 'seo_title' => "{$name} in France", 'meta_description' => "France tour packages for travelers interested in {$name}.",
             ]);
@@ -275,7 +275,7 @@ class SourceContent
         $count = 0;
 
         foreach (self::json('posts.json') as $p) {
-            $post = Post::firstOrNew(['slug' => $p['slug']]);
+            $post = Post::withTrashed()->firstOrNew(['slug' => $p['slug']]);
             $image = $this->photo($p['image'] ?? null, $p['title']);
             if (! $post->exists || $this->refresh) {
                 $excerpt = trim(str_replace('[…]', '…', $p['excerpt']));
@@ -296,11 +296,11 @@ class SourceContent
     public function team(): void
     {
         foreach (self::json('content.json')['team'] as $n => $t) {
-            $member = TeamMember::firstOrNew(['name' => $t['name']]);
+            $member = TeamMember::withTrashed()->firstOrNew(['name' => $t['name']]);
             if (! $member->exists || $this->refresh) {
                 $member->fill([
                     'role' => 'Travel Consultant', 'bio' => str_replace('Go France Tours .', 'Go France Tours.', $t['card']),
-                    'sort' => $n + 1, 'is_active' => true,
+                    'sort' => $n + 1, 'is_active' => true, 'facebook_url' => $t['facebook'] ?? null,
                 ]);
             }
             $member->image = $member->image ?: $this->photo($t['photo'] ?? null, "{$t['name']}, travel consultant at Go France Tours");
@@ -311,7 +311,7 @@ class SourceContent
     public function testimonials(): void
     {
         foreach (self::REVIEWS as $n => [$name, $source, $photo, $quote]) {
-            $review = Testimonial::firstOrNew(['name' => $name]);
+            $review = Testimonial::withTrashed()->firstOrNew(['name' => $name]);
             if (! $review->exists || $this->refresh) {
                 $review->fill(['quote' => $quote, 'source' => $source, 'is_placeholder' => false, 'is_active' => true, 'sort' => $n + 1]);
             }
@@ -340,7 +340,7 @@ class SourceContent
     public function faqs(): void
     {
         foreach (self::json('content.json')['faqs'] as $n => $f) {
-            $faq = Faq::firstOrNew(['question' => $f['question'], 'package_id' => null, 'tour_type_id' => null, 'destination_id' => null, 'travel_style_id' => null]);
+            $faq = Faq::withTrashed()->firstOrNew(['question' => $f['question'], 'package_id' => null, 'tour_type_id' => null, 'destination_id' => null, 'travel_style_id' => null]);
             if (! $faq->exists || $this->refresh) {
                 // the source writes some headings in lower case ("tours & itineraries")
                 $faq->fill(['answer' => $f['answer'], 'group' => Str::title($f['group']), 'sort' => $n + 1, 'is_active' => true])->save();
