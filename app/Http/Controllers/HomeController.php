@@ -11,13 +11,23 @@ use App\Support\Seo;
 
 class HomeController extends Controller
 {
+    /** The articles the source shows on its homepage, in its order; the latest posts fill any gap. */
+    public const HOME_ARTICLES = [
+        'france-beyond-the-postcard-experiences-you-wont-want-to-miss',
+        'the-freedom-of-self-drive-travel-in-france-without-the-stress',
+        'why-a-self-drive-tour-is-the-best-way-to-explore-france',
+    ];
+
     public function __invoke()
     {
         $page = Page::byKey('home');
+        $chosen = Post::published()->whereIn('slug', self::HOME_ARTICLES)->get()
+            ->sortBy(fn (Post $p) => array_search($p->slug, self::HOME_ARTICLES));
+        $posts = $chosen->concat(Post::published()->whereNotIn('slug', self::HOME_ARTICLES)->take(3)->get())->take(3)->values();
 
         return view('home', [
             'page' => $page,
-            'posts' => Post::published()->take(6)->get(),
+            'posts' => $posts,
             'testimonials' => Testimonial::forPage(),
             'tourTypes' => TourType::active()->get(),
             'packages' => Package::published()->orderByDesc('is_featured')->orderBy('sort')->with(['tourType', 'destination', 'images'])->get(),

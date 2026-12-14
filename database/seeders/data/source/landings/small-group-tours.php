@@ -101,9 +101,9 @@ return array (
     4 => 
     array (
       'type' => 'custom',
-      'title' => 'Discover France Your Way',
-      'text' => 'Guided, Self-Drive, or Private!',
-      'button' => 'Get Instant Quote',
+      'title' => 'Small Group Journeys Across France',
+      'text' => 'From rolling vineyards and Mediterranean coastlines to grand châteaux and the French Alps, every journey is expertly planned for a seamless small group experience in France. Enjoy curated itineraries, smooth private transport, and handpicked stops — combining iconic sights and hidden gems in total comfort for your intimate party.',
+      'button' => 'Build Your Small Group Tour',
     ),
     5 => 
     array (

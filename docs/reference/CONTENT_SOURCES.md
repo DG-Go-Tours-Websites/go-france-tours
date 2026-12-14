@@ -69,7 +69,7 @@ Source: https://gofrancetours.com/ (WordPress + Elementor), read from its pages 
 Tracking codes, analytics IDs, keys, the ClickCease script and the chat widget; single team profile pages; WordPress archives; the draft home pages.
 
 ## Differences from the source
-- The campaign pages' pop-up text was replaced by the page's own section ("Discover France Your Way").
+- The campaign pages' pop-up text is not copied. Their band after the itineraries uses each source page's "... Journeys Across France" wording.
 - Other-brand (New Zealand / Ireland) wording was replaced with France wording (owner, 2026-12-10).
 - The 1800 number is not shown and social links are blank (owner).
 - Duplicate reviews are published once.

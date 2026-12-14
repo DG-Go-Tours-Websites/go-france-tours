@@ -25,4 +25,5 @@
 </section>
 
 @include('partials.fr.counters')
+@include('partials.fr.cta')
 @endsection

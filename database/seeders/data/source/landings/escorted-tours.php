@@ -101,9 +101,9 @@ return array (
     4 => 
     array (
       'type' => 'custom',
-      'title' => 'Discover France Your Way',
-      'text' => 'Guided, Self-Drive, or Private!',
-      'button' => 'Get Instant Quote',
+      'title' => 'Exclusive Escorted Journeys Across France',
+      'text' => 'From sun-drenched vineyards and rolling lavender fields to historic châteaux and vibrant cityscapes, every journey is expertly hosted for a flawless French experience. Enjoy bespoke itineraries, luxury transport, and exclusive access — combining iconic landmarks and hidden treasures in ultimate comfort.',
+      'button' => 'Build Your Escorted Tour',
     ),
     5 => 
     array (

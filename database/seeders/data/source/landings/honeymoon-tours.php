@@ -101,9 +101,9 @@ return array (
     4 => 
     array (
       'type' => 'custom',
-      'title' => 'Discover France Your Way',
-      'text' => 'Guided, Self-Drive, or Private!',
-      'button' => 'Get Instant Quote',
+      'title' => 'Romantic Journeys Across France',
+      'text' => 'From sun-kissed Riviera coastlines to the historic charm of Parisian streets, every honeymoon is expertly planned for a seamless, romantic experience. Enjoy curated itineraries, private luxury transport, and handpicked intimate stays — combining iconic sights and hidden gems in total comfort just for two.',
+      'button' => 'Build Your Honeymoon Tour',
     ),
     5 => 
     array (

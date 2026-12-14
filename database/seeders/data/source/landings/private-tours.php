@@ -101,9 +101,9 @@ return array (
     4 => 
     array (
       'type' => 'custom',
-      'title' => 'Discover France Your Way',
-      'text' => 'Guided, Self-Drive, or Private!',
-      'button' => 'Get Instant Quote',
+      'title' => 'Bespoke Private Journeys Across France',
+      'text' => 'From sun-drenched Riviera coastlines to the historic châteaux of the Loire Valley, every journey is meticulously planned for a flawless French getaway. Enjoy fully personalized itineraries, luxurious private transport, and exclusive access—blending world-famous landmarks with authentic local secrets in absolute comfort.',
+      'button' => 'Build Your Private Tour',
     ),
     5 => 
     array (

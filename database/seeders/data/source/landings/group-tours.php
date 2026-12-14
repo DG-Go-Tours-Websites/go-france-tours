@@ -101,9 +101,9 @@ return array (
     4 => 
     array (
       'type' => 'custom',
-      'title' => 'Discover France Your Way',
-      'text' => 'Guided, Self-Drive, or Private!',
-      'button' => 'Get Instant Quote',
+      'title' => 'Tailored Group Journeys Across France',
+      'text' => 'From the sun-drenched vineyards of Provence to the historic châteaux of the Loire Valley, every journey is expertly planned for a seamless French experience. Enjoy curated itineraries, private transport, and handpicked stops — combining iconic landmarks and local secrets in total comfort alongside your group.',
+      'button' => 'Build Your Custom Group Tour',
     ),
     5 => 
     array (

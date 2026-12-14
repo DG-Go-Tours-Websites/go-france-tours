@@ -49,5 +49,10 @@
 </section>
 
 @include('partials.fr.why')
-@include('partials.fr.story-tail')
+@include('partials.fr.reviews')
+@include('partials.fr.counters')
+@include('partials.fr.booking')
+@include('partials.fr.partners')
+@include('partials.fr.articles')
+@include('partials.fr.cta')
 @endsection

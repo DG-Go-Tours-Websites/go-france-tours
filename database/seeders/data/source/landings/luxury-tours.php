@@ -104,9 +104,9 @@ return array (
     4 => 
     array (
       'type' => 'custom',
-      'title' => 'Discover France Your Way',
-      'text' => 'Guided, Self-Drive, or Private!',
-      'button' => 'Get Instant Quote',
+      'title' => 'Luxury Private Journeys Across France',
+      'text' => 'From sun-drenched vineyards and glamorous coastlines to historic châteaux and Michelin-starred dining, every journey is masterfully crafted for an unforgettable French escape. Enjoy bespoke itineraries, private chauffeur transport, and exclusive experiences—blending iconic landmarks with hidden gems in absolute comfort.',
+      'button' => 'Design Your Luxury Tour',
     ),
     5 => 
     array (

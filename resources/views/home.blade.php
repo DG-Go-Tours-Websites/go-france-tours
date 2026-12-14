@@ -14,7 +14,7 @@
 {{-- Two equal columns measured on the source (1390px wide, 40px gap): the photo stretches to the height of the text,
      and the headline wraps inside 395px. On phones the photo is a fixed 260px strip above the text. --}}
 <section aria-labelledby="explore-title">
-    <div class="mx-auto grid w-full max-w-[1510px] gap-5 px-[15px] py-[45px] md:grid-cols-2 md:gap-10 md:px-[60px] md:py-[90px]">
+    <div class="container-x grid gap-5 py-[45px] md:grid-cols-2 md:gap-10 md:py-[90px]">
         <div class="relative h-[260px] md:h-auto">
             <x-design-picture name="home-explore" alt="Colourful harbour town on the French Riviera" sizes="(min-width: 768px) 50vw, 100vw" class="absolute inset-0 h-full w-full rounded-[5px] object-cover"/>
         </div>
@@ -29,7 +29,7 @@
 {{-- Measured on the source: three 420px cards with a 30px gap, 220px photo with the 100px tour type icon hanging half
      below it (85px under 1025px wide, where the cards stack in one column). --}}
 <section class="bg-brand-cream" aria-labelledby="ways-title">
-    <div class="mx-auto max-w-[1510px] px-[15px] py-[45px] text-center md:px-[60px] md:py-[90px]">
+    <div class="container-x py-[45px] text-center md:py-[90px]">
         <h2 id="ways-title" class="ty-ways-title mx-auto max-w-[266px] md:max-w-none">{{ $copy('tours_title') }}</h2>
         <p class="ty-ways-lead mx-auto mt-2.5 max-w-[310px] text-ink-soft md:mt-5 md:max-w-[775px]">{!! str_replace(e($site['brand_name']), '<strong>'.e($site['brand_name']).'</strong>', e($copy('tours_intro'))) !!}</p>
         <ul class="mt-[54px] grid gap-[30px] text-left md:mt-[94px] md:max-[1025px]:mx-auto md:max-[1025px]:max-w-[326px] min-[1025px]:grid-cols-3">
@@ -65,7 +65,7 @@
      from 1024px, one below), tile on the right in the middle row. The first row's bars are thinner, as on the source. --}}
 <section aria-labelledby="top-title">
     <div class="bg-brand-cream">
-        <div class="mobile-center mx-auto max-w-[1510px] px-[15px] pt-[45px] md:px-[60px] md:pt-[90px]">
+        <div class="mobile-center container-x pt-[45px] md:pt-[90px]">
             <h2 id="top-title" class="ty-top-title">{{ $copy('featured_title') }}</h2>
             <p class="ty-top-lead mt-3 max-w-[775px] text-ink-soft md:mt-5">{{ $copy('featured_intro') }}</p>
         </div>
@@ -74,13 +74,15 @@
         @php $rows = $packages->where('tour_type_id', $t->id)->take(6)->values(); $flip = $loop->iteration === 2; @endphp
         @continue($rows->isEmpty())
         <div class="{{ $flip ? 'bg-white' : 'bg-brand-cream' }}">
-            <div class="mx-auto grid max-w-[1510px] gap-5 px-[15px] pb-[45px] md:px-[60px] md:pb-[90px] {{ $loop->first ? 'pt-[30px] md:pt-[50px]' : 'pt-[75px] md:pt-[120px]' }} {{ $flip ? 'md:max-[1025px]:grid-cols-[3fr_2fr] min-[1025px]:grid-cols-[863fr_437fr]' : 'md:max-[1025px]:grid-cols-[2fr_3fr] min-[1025px]:grid-cols-[437fr_863fr]' }}">
+            <div class="container-x grid gap-5 pb-[45px] md:pb-[90px] {{ $loop->first ? 'pt-[30px] md:pt-[50px]' : 'pt-[75px] md:pt-[120px]' }} {{ $flip ? 'md:max-[1025px]:grid-cols-[3fr_2fr] min-[1025px]:grid-cols-[863fr_437fr]' : 'md:max-[1025px]:grid-cols-[2fr_3fr] min-[1025px]:grid-cols-[437fr_863fr]' }}">
                 <a href="{{ route('tours.show', $t->slug) }}" class="relative isolate flex min-h-56 min-w-0 flex-col items-center justify-end overflow-hidden p-6 text-center text-white {{ $flip ? 'md:order-last' : '' }}">
                     <x-design-picture :name="'row-'.$t->slug" alt="" sizes="(min-width: 768px) 33vw, 100vw" class="absolute inset-0 -z-10 h-full w-full object-cover"/>
                     <span class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 to-ink/20"></span>
-                    <x-icon :name="['self-drive' => 'car', 'chauffeur-driven' => 'chauffeur', 'coach-tours' => 'bus'][$t->slug] ?? 'car'" class="size-11 text-brand-gold"/>
-                    <h3 class="ty-tile-title mt-3">{{ preg_replace('/ Tours$/', '', $t->name) }} Tours Packages</h3>
-                    <p class="ty-tile-text mt-1 text-sm">Enjoy Freedom &amp; Flexibility</p>
+                    <x-design-picture :name="'tile-'.$t->slug" alt=""/>
+                    @php [$tileTitle, $tileLine] = ['self-drive' => ['Self-Drive Tours Packages', 'Enjoy Freedom & Flexibility'], 'chauffeur-driven' => ['Chauffeur Driven Packages', 'Enjoy Comfort & Luxury'],
+                        'coach-tours' => ['Coach Tours Packages', 'Relax & Explore with Others']][$t->slug] ?? [$t->name.' Packages', '']; @endphp
+                    <h3 class="ty-tile-title mt-3">{{ $tileTitle }}</h3>
+                    <p class="ty-tile-text mt-1 text-sm">{{ $tileLine }}</p>
                 </a>
                 <div class="tour-carousel {{ $loop->first ? '' : 'tour-carousel-bold' }}" data-loop-carousel role="group" aria-roledescription="carousel" aria-label="{{ $t->name }} packages">
                     <div class="tour-viewport">
@@ -97,28 +99,36 @@
     @endforeach
 </section>
 
-<section class="relative isolate overflow-hidden bg-brand-sky">
+<section class="relative isolate overflow-hidden bg-brand-navy-dark" aria-labelledby="adventure-title">
     <x-design-picture name="adventure" alt="" sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover"/>
-    <div class="absolute inset-0 -z-10 bg-brand-navy-dark/65"></div>
-    <div class="container-x py-16 text-center text-white">
-        <dl class="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            @foreach([[214, 'France Locations'], [149, 'Private Tours'], [12, 'Personal Advisors'], [7, 'Days Support']] as [$n, $label])
-                <div class="flex flex-col"><dt class="ty-counter-label order-2 mt-1 text-sm font-bold uppercase">{{ $label }}</dt><dd class="font-display text-5xl font-extrabold" data-count-to="{{ $n }}">{{ $n }}</dd></div>
+    <div class="absolute inset-0 -z-10 bg-brand-navy-dark/40"></div>
+    <div class="container-x py-[45px] text-center text-white md:py-[120px]">
+        <h2 id="adventure-title" class="font-sans text-[25px] font-bold leading-[1.2] text-white md:text-[40px]">Embark on Your Next Adventure<br class="max-md:hidden"> Book Your Dream Tour Today!</h2>
+        {{-- number first, then its label: the order it is read and copied in --}}
+        <ul class="mx-auto mt-10 grid max-w-[740px] grid-cols-2 gap-5 md:grid-cols-4 md:mt-[50px]">
+            @foreach([[214, 'France', 'Locations'], [149, 'Private', 'Tours'], [12, 'Personal', 'Advisors'], [7, 'Days', 'Support']] as [$n, $first, $second])
+                <li class="flex min-h-[120px] flex-col items-center rounded-[15px] border-2 border-white px-2 py-[15px] md:min-h-[182px] md:py-[30px]">
+                    <span class="text-[30px] font-bold leading-none md:text-[49px]" data-count-to="{{ $n }}">{{ $n }}</span>
+                    <span class="mt-3 text-base uppercase leading-[1.2] md:mt-[26px] md:text-lg">{{ $first }}<br> {{ $second }}</span>
+                </li>
             @endforeach
-        </dl>
-        <button type="button" class="btn btn-white mt-10" @click="$store.modal.show()">Get Quote Now!</button>
+        </ul>
+        <button type="button" class="btn btn-cream mt-10" @click="$store.modal.show()">Get Quote Now!</button>
     </div>
 </section>
 
+{{-- Measured on the source: three columns 20px apart, each a 270px and a 500px tile in alternating order; a carousel on phones. --}}
 <section aria-labelledby="gallery-title">
-    <div class="container-x py-14 text-center lg:py-20">
+    <div class="container-x pt-[30px] pb-[45px] text-center md:py-[90px]">
         <h2 id="gallery-title" class="ty-gallery-title text-brand-blue">Gallery</h2>
-        <p class="ty-gallery-lead mx-auto mt-3 max-w-xl text-ink-soft">Step into the beauty of France through our gallery. Each photo tells a story of breathtaking landscapes, vibrant culture, and unforgettable adventures</p>
-        <ul class="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-3">
-            @foreach([['notre-dame', 'Notre Dame Cathedral'], ['alsace', 'Vineyards in Alsace'], ['sacre-coeur', 'Sacré-Cœur Basilica'], ['gordes', 'Gordes'], ['louvre', 'Louvre Pyramid'], ['valensole', 'Lavender Fields in Valensole']] as [$file, $caption])
-                <li class="relative overflow-hidden rounded">
-                    <x-design-picture :name="'gallery-'.$file" :alt="$caption" sizes="(min-width: 1024px) 33vw, 50vw" class="aspect-[4/3] w-full object-cover"/>
-                    <span class="ty-gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 p-3 text-left text-sm font-semibold text-white">{{ $caption }}</span>
+        <p class="ty-gallery-lead mx-auto mt-5 max-w-[900px] text-ink-soft">Step into the beauty of France through our gallery. Each photo tells a story of breathtaking landscapes, vibrant culture, and unforgettable adventures</p>
+        <ul class="mt-[30px] flex snap-x snap-mandatory gap-2.5 overflow-x-auto md:mt-[50px] md:grid md:grid-flow-col md:grid-cols-3 md:grid-rows-[270px_210px_270px] md:gap-5 md:overflow-visible" data-carousel="md">
+            @foreach([['notre-dame', 'Notre Dame Cathedral', ''], ['alsace', 'Vineyards in Alsace', 'md:row-span-2'], ['sacre-coeur', 'Sacré-Cœur Basilica', 'md:row-span-2'],
+                ['gordes', 'Gordes', ''], ['louvre', 'Louvre Pyramid', ''], ['valensole', 'Lavender Fields in Valensole', 'md:row-span-2']] as [$file, $caption, $tall])
+                <li class="group relative aspect-[4/3] w-full shrink-0 snap-center overflow-hidden md:aspect-auto md:w-auto md:min-w-0 {{ $tall }}">
+                    <x-design-picture :name="'gallery-'.$file" :alt="$caption" sizes="(min-width: 768px) 50vw, 100vw" class="absolute inset-0 h-full w-full object-cover"/>
+                    <span class="absolute inset-0 bg-gradient-to-b from-transparent from-70% to-brand-blue opacity-80 transition group-hover:bg-brand-night group-hover:bg-none group-hover:opacity-50" aria-hidden="true"></span>
+                    <span class="ty-gallery-caption absolute inset-x-0 bottom-0 p-2.5 text-left text-white">{{ $caption }}</span>
                 </li>
             @endforeach
         </ul>
@@ -128,6 +138,6 @@
 @include('partials.fr.reviews', ['testimonials' => $testimonials])
 @include('partials.fr.booking')
 @include('partials.fr.partners')
-@include('partials.fr.articles', ['posts' => $posts->take(3)])
+@include('partials.fr.articles', ['posts' => $posts])
 @include('partials.fr.cta')
 @endsection

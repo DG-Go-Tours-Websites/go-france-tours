@@ -2686,7 +2686,7 @@
         "days": 8,
         "nights": 7,
         "booked_total": "110+",
-        "cover": null,
+        "cover": "src:2026/02/untitled-design-2026-02-27t220704180-69a1a50ae5ee5.webp",
         "itinerary": [
             {
                 "title": "Arrival in Paris",
@@ -2902,7 +2902,7 @@
         "days": 11,
         "nights": 10,
         "booked_total": "127+",
-        "cover": "src:2026/02/Featured-Images-France-1-12.webp",
+        "cover": "src:2026/02/Featured-Images-France-1-1.webp",
         "itinerary": [
             {
                 "title": "Arrive in the French Capital",
@@ -3445,7 +3445,7 @@
         "days": 10,
         "nights": 9,
         "booked_total": "135+",
-        "cover": "src:2026/02/Featured-Images-France-2-5.webp",
+        "cover": "src:2026/02/untitled-design-2026-02-12t160111697-698d88ddebaec.webp",
         "itinerary": [
             {
                 "title": "Arrival in Bordeaux",

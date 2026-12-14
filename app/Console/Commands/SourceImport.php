@@ -9,6 +9,7 @@ use App\Support\SourceContent;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -53,6 +54,7 @@ class SourceImport extends Command
         $content = new SourceContent($this->image(...), (bool) $this->option('refresh'));
 
         try {
+            $this->option('no-images') || $this->restoreMissing();
             $content->tourTypes();
             $content->destinations();
             $content->travelStyles();
@@ -71,7 +73,38 @@ class SourceImport extends Command
         return self::SUCCESS;
     }
 
-    /** "src:2026/05/file.webp" or "public:images/x.webp" -> media path (stored once). Null when it cannot be had. */
+    /**
+     * The database can outlive the files (a fresh clone, a copied database): re-encode every copied photo whose
+     * files are gone, under the same path, so packages, pages and post bodies keep working.
+     */
+    private function restoreMissing(): void
+    {
+        $disk = Storage::disk('public');
+        $missing = Media::get()->filter(fn (Media $m) => preg_match('~^(src|public):~', (string) $m->original_name)
+            && collect($m->widths)->contains(fn ($w) => ! $disk->exists("{$m->path}-{$w}.webp")));
+        if ($missing->isEmpty()) {
+            return;
+        }
+
+        $this->info("Restoring {$missing->count()} photos whose files are missing...");
+        $restored = 0;
+        foreach ($missing as $media) {
+            [$kind, $rel] = explode(':', $media->original_name, 2);
+            $local = $kind === 'public' ? public_path($rel) : $this->download($rel);
+            if (! $local || ! is_file($local)) {
+                continue;
+            }
+            try {
+                $this->images->regenerate($media, $local);
+                $restored++;
+            } catch (\Throwable $e) {
+                $this->warn("  photo not readable: $rel ({$e->getMessage()})");
+            }
+        }
+        $this->info("Restored {$restored} of {$missing->count()}.");
+    }
+
+    /** "src:2026/05/file.webp" or"public:images/x.webp" -> media path (stored once). Null when it cannot be had. */
     public function image(string $ref, string $alt = ''): ?string
     {
         if (array_key_exists($ref, $this->media)) {
