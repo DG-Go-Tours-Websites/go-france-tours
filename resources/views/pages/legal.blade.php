@@ -26,7 +26,7 @@
 </div>
 
 @include('partials.fr.counters')
-@include('partials.fr.reviews', ['variant' => 'light'])
+@include('partials.fr.reviews', ['variant' => 'light', 'legal' => true])
 @include('partials.fr.booking')
 @include('partials.fr.partners')
 @include('partials.fr.articles')

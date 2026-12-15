@@ -28,12 +28,16 @@
 </section>
 
 <section class="py-14 lg:py-[5.625rem]" aria-labelledby="apart-title">
-    <div class="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-0.5 sm:grid-cols-2 lg:grid-cols-4">
         <div class="relative isolate flex min-h-64 items-center justify-center p-8">
             <x-design-picture name="about-apart" alt="" sizes="(min-width: 1024px) 25vw, 100vw" class="absolute inset-0 -z-10 h-full w-full object-cover"/>
             <div class="absolute inset-0 -z-10 bg-ink/50"></div>
             <h2 id="apart-title" class="ty-apart-title max-w-[8ch] text-white max-lg:text-center">What Sets Us Apart</h2>
         </div>
+        {{-- Phones: a looping slider with the next card peeking in; from 640px the wrappers vanish into the grid. --}}
+        <div class="min-w-0 sm:contents" data-loop-carousel="(max-width: 39.99rem)" data-dot-label="reason" role="group" aria-label="What sets us apart">
+        <div class="peek-viewport peek-apart sm:contents" data-loop-view>
+        <div class="peek-track sm:contents" data-loop-track>
         @foreach([['Custom-Tailored Adventures', 'Personalized France journeys designed around your travel style — self-drive, chauffeur-driven, or coach.'],
             ['Stress-Free Travel', 'Every detail handled, from routes and accommodations to experiences, so you can travel with ease.'],
             ['A Personal Touch', 'Each trip is thoughtfully planned to match your pace, interests, and preferences.']] as [$t, $x])
@@ -43,6 +47,10 @@
                 <button type="button" class="btn btn-primary btn-cta mt-6 !w-[14.9375rem]" @click="$store.modal.show()">Get Quote Now!</button>
             </div>
         @endforeach
+        </div>
+        </div>
+        <div class="peek-dots" data-dots></div>
+        </div>
     </div>
 </section>
 
@@ -57,10 +65,12 @@
     </div>
 </section>
 
-@include('partials.fr.why')
+<div class="max-sm:hidden">
+    @include('partials.fr.why')
+</div>
 @include('partials.fr.reviews', ['variant' => 'plain', 'backdrop' => true])
 @include('partials.fr.counters', ['start' => 'Start', 'buttonClass' => '!w-[17.1875rem] !min-h-[3.25rem] !text-[1.375rem] !py-2'])
-@include('partials.fr.booking')
+@include('partials.fr.booking', ['peek' => true])
 @include('partials.fr.partners')
 @include('partials.fr.articles')
 @endsection

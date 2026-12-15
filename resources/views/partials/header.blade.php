@@ -21,11 +21,12 @@
     $minimal = $minimalHeader ?? false;
     $aboutPage = in_array(request()->path(), ['why-us', 'meet-our-team'], true);   // "About Us" picked out on these
     $cream = $aboutPage || request()->is('packages/*');   // the source's cream bar
+    $phoneCream = \Illuminate\Support\Facades\View::hasSection('phone_cream_header');   // Coach Tours: the cream bar from the top on phones
     $phone = $site['phone'] ?? '';
     $phoneDisplay = $site['phone_display'] ?: $phone;
     $tel = preg_replace('/[^0-9+]/', '', $phone);
 @endphp
-<header class="{{ $solid ? 'sticky' : 'fixed inset-x-0' }} top-0 z-40 transition-colors duration-300"
+<header class="{{ $solid ? 'sticky' : 'fixed inset-x-0' }} top-0 z-40 transition-colors duration-300 {{ $phoneCream ? 'max-sm:!bg-brand-cream max-sm:!text-brand-blue' : '' }}"
         x-data="{ mobile: false, menu: null, timer: null, scrolled: {{ $solid ? 'true' : 'false' }},
                   hover(name) { if (window.matchMedia('(hover: hover)').matches) { clearTimeout(this.timer); this.menu = name } },
                   leave() { if (window.matchMedia('(hover: hover)').matches) this.timer = setTimeout(() => this.menu = null, 200) },
@@ -33,10 +34,10 @@
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
         @if(! $solid) x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" @endif
         :class="scrolled || mobile || menu ? '{{ $cream ? 'bg-brand-cream text-brand-blue' : 'bg-white text-ink shadow-md' }}' : 'bg-transparent text-white'">
-    <div class="container-x flex items-center justify-between gap-4 transition-[padding] duration-300" :class="scrolled || mobile ? '{{ $cream ? 'py-[9px] lg:py-4' : 'py-2' }}' : 'py-[5px] lg:py-3.5'">
+    <div class="container-x flex items-center justify-between gap-4 transition-[padding] duration-300 {{ $phoneCream ? 'max-sm:!py-[9px]' : '' }}" :class="scrolled || mobile ? '{{ $cream ? 'py-[9px] lg:py-4' : 'py-2' }}' : 'py-[5px] lg:py-3.5'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">
-            <img x-show="!(scrolled || mobile || menu)" @if($solid) x-cloak @endif src="{{ $logoLight }}" alt="{{ $site['brand_name'] }}" width="200" height="93" class="h-[3.75rem] w-auto lg:h-[4.5rem]">
-            <img x-show="scrolled || mobile || menu" @if(! $solid) x-cloak @endif src="{{ $logoDark }}" alt="{{ $site['brand_name'] }}" width="200" height="95" class="{{ $cream ? 'h-[3.875rem]' : 'h-14' }} w-auto" :class="scrolled || mobile || 'lg:h-[4.5rem]'">
+            <img x-show="!(scrolled || mobile || menu)" @if($solid) x-cloak @endif src="{{ $logoLight }}" alt="{{ $site['brand_name'] }}" width="200" height="93" class="h-[3.75rem] w-auto lg:h-[4.5rem] {{ $phoneCream ? 'max-sm:!hidden' : '' }}">
+            <img x-show="scrolled || mobile || menu" @if(! $solid) x-cloak @endif src="{{ $logoDark }}" alt="{{ $site['brand_name'] }}" width="200" height="95" class="{{ $cream ? 'h-[3.875rem]' : 'h-14' }} w-auto {{ $phoneCream ? 'max-sm:!block max-sm:!h-[3.875rem]' : '' }}" :class="scrolled || mobile || 'lg:h-[4.5rem]'">
         </a>
 
         @if($minimal)

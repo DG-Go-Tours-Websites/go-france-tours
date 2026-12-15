@@ -111,6 +111,9 @@
     --color-brand-blue: #3b537f;
     --color-brand-dot: #697b9d;   /* bars under the phone home sliders */
     --color-brand-dot-booking: #728997;
+    --color-brand-clay: #cc7c4e;          /* reviewer name on the Terms and Privacy cards */
+    --color-brand-slate-text: #728997;    /* review text on the phone Terms and Privacy cards */
+    --color-brand-dot-active: #ea9216;   /* the bar of the review shown on the phone Why Us page */
     --color-brand-page-link: #0973bd;   /* page arrows under the phone home package lists */
     --color-brand-page-text: #6b5d4f;   /* page numbers there */
     --color-brand-navy: #2f4468;
@@ -284,6 +287,19 @@
         .peek-reviews .peek-track { width: calc(100% - 49px); }
         .peek-dots.peek-reviews button { width: 56px; padding-inline: 8px; }
         .peek-dots.peek-reviews button::before { background: #fff; }
+        .peek-viewport.peek-one { margin: 0; padding: 0 0 45px; }
+        .peek-one .peek-track { gap: 20px; width: 100%; }
+        .peek-dots.peek-one { margin-top: -30px; }
+        .peek-dots.peek-one button { width: 56px; padding-inline: 8px; }
+        .peek-dots.peek-one button::before { background: #fff; opacity: 1; }
+        .peek-dots.peek-one button[aria-current="true"]::before { background: var(--color-brand-dot-active); }
+        .peek-viewport.peek-legal { margin: 0; padding: 0 0 22px; }
+        .peek-legal .peek-track { gap: 20px; width: 100%; }
+        .peek-dots.peek-legal button { width: 52px; padding-inline: 6px; }
+        .peek-dots.peek-legal button::before { background: var(--color-brand-blue); opacity: .3; }
+        .peek-dots.peek-legal button[aria-current="true"]::before { opacity: 1; }
+        .peek-viewport.peek-apart { margin: 0; padding: 10px 0 6px 15px; }
+        .peek-apart .peek-track { gap: 15px; width: calc(100% - 45px); }
         .peek-viewport.peek-booking { margin: 0 0 0 -10px; padding: 10px 0 25px 10px; }
         .peek-booking .peek-track { gap: 10px; width: calc(100% - 40px); }
         .peek-dots.peek-booking button { width: 52px; }

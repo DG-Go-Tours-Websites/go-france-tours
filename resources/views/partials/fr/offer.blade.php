@@ -1,7 +1,10 @@
-{{-- Offer banner of the tour type pages: red card, the source's umbrella picture and badge on the left. --}}
-<section aria-label="Special offer">
+{{-- Offer banner of the tour type pages: red card, the source's umbrella picture and badge on the left.
+     $mirror: the section above is a padded cream one, so phones repeat its 56px of cream under the banner.
+     $roomy (Coach Tours): 45px more white under the banner on phones, as on the source. --}}
+@php $mirror = $mirror ?? false; $roomy = $roomy ?? false; @endphp
+<section aria-label="Special offer" @class(['max-sm:bg-brand-cream max-sm:pb-14' => $mirror, 'max-sm:pb-[45px]' => $roomy])>
     {{-- the source's spacing above and below the card: 15px on phones, 90px on wide screens --}}
-    <div class="container-x py-[15px] lg:py-[90px]">
+    <div class="container-x py-[15px] lg:py-[90px] {{ $mirror ? 'max-sm:bg-white' : '' }}">
         <div class="overflow-hidden rounded-[10px] bg-brand-red text-white md:flex">
             <div class="relative flex min-h-48 items-center justify-end p-4 md:w-[45%] md:py-[35px]">
                 <x-design-picture name="offer-umbrella" class="absolute inset-0 h-full w-full object-cover object-right"/>

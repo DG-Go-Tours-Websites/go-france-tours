@@ -1,1 +1,1 @@
-@include('partials.fr.offer', ['title' => $s['title'], 'text' => $s['text'], 'button' => $s['button']])
+@include('partials.fr.offer', ['title' => $s['title'], 'text' => $s['text'], 'button' => $s['button'], 'mirror' => in_array($page->key, ['tour-self-drive', 'tour-chauffeur-driven'], true), 'roomy' => $phoneCoach ?? false])

@@ -14,7 +14,7 @@
     <div class="flex flex-1 flex-col p-5 text-brand-navy">
         <p class="hidden h-[27px] items-center gap-1 font-tight text-sm uppercase md:flex"><x-icon name="calendar" class="size-[22px] shrink-0 text-brand-red"/> Custom built itinerary</p>
         <div class="flex min-h-14 items-start justify-between gap-3 max-sm:gap-2 md:mt-2.5">
-            <h4 class="mt-1 max-w-[58%] max-sm:max-w-none text-xl font-bold capitalize leading-[1.2] md:mt-1.5 md:text-lg"><a href="{{ $p->url() }}" class="hover:text-brand-red">{{ $p->title }}</a></h4>
+            <h4 class="mt-1 max-w-[58%] max-sm:max-w-none max-sm:![text-wrap:wrap] text-xl font-bold capitalize leading-[1.2] md:mt-1.5 md:text-lg"><a href="{{ $p->url() }}" class="hover:text-brand-red">{{ $p->title }}</a></h4>
             <p class="shrink-0 text-right">
                 @if($p->hasSale())<span class="block text-sm font-medium leading-[17px] text-brand-blue line-through">From ${{ number_format($p->price_was) }}</span>@endif
                 <span class="mt-2.5 block font-tight text-2xl font-bold leading-[29px]">{{ $p->price_from ? '$'.number_format($p->price_from) : 'Price on request' }}</span>

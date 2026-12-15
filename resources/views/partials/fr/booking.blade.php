@@ -1,6 +1,6 @@
 {{-- Measured on the source: 1290px wide, four shadowed cards 20px apart (first one blue), each a 48px icon badge, title
      and text; two per row on tablets, a swipe row on phones. The icons are the source's own SVGs.
-     $peek (home): on phones a looping slider with bars, the next card peeking in. It does not move by itself. --}}
+     $peek (home, FAQs and the tour type pages): on phones a looping slider with bars, the next card peeking in. It does not move by itself. --}}
 @php $peek = $peek ?? false; @endphp
 <section class="bg-brand-cream" aria-labelledby="booking-title">
     <div class="mx-auto w-full max-w-[1330px] px-5 py-[45px] md:py-[90px]">

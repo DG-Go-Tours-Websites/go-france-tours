@@ -1,13 +1,14 @@
 @extends('layouts.app')
 @section('flush_footer', '1')
+@section('phone_cream_header', '1')
 
 @section('content')
-@include('partials.fr.survey-hero', ['noSurvey' => true, 'title' => $page->title, 'lead' => trim(strip_tags($content)), 'design' => 'hero-contact'])
+@include('partials.fr.survey-hero', ['noSurvey' => true, 'title' => $page->title, 'lead' => trim(strip_tags($content)), 'design' => 'hero-contact', 'phoneCoach' => true, 'phonePad' => true, 'phoneLead' => 'Have questions or need help planning your trip? Our team is here to assist you every step of the way.'])
 
 <section aria-labelledby="help-title">
     {{-- 1290px with two equal columns, like the source (not the site's 1390px) --}}
-    <div class="container-x !max-w-[calc(1290px+3rem)] grid gap-10 py-14 lg:grid-cols-2 lg:gap-x-5 lg:py-20">
-        <div>
+    <div class="container-x !max-w-[calc(1290px+3rem)] grid gap-10 py-[75px] max-sm:gap-[30px] lg:grid-cols-2 lg:gap-x-5 lg:py-20">
+        <div class="max-sm:order-last">
             <h2 id="help-title" class="ty-help-title text-brand-blue">We’re Here to Help You Explore France</h2>
             <p class="ty-help-lead mt-4 text-ink-soft">Have questions about a tour or need help with your booking? Our experienced travel team is here to support you every step of the way.</p>
             <h3 class="ty-touch-title mt-8 text-brand-blue">Get in Touch with Us</h3>
@@ -32,5 +33,5 @@
 </section>
 
 @include('partials.fr.counters')
-@include('partials.fr.story-tail', ['reviews' => 'plain'])
+@include('partials.fr.story-tail', ['reviews' => 'plain', 'peek' => true, 'one' => true, 'phoneBackdrop' => true])
 @endsection

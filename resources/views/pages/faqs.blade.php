@@ -17,7 +17,7 @@
 </section>
 
 @include('partials.fr.counters')
-@include('partials.fr.booking')
+@include('partials.fr.booking', ['peek' => true])
 @include('partials.fr.reviews')
 @include('partials.fr.partners')
 @include('partials.fr.articles')

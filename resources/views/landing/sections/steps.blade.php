@@ -1,6 +1,7 @@
 {{-- Why Us: blue band with the numbered step names (the source's number images), then one row per step, picture
-     right, left, right … On phones the text comes first. Photos keep their own shape. --}}
-<section class="bg-brand-blue text-white" aria-labelledby="s{{ $n }}">
+     right, left, right … On phones the text comes first and there is no blue band (as on the source). Photos keep
+     their own shape. --}}
+<section class="bg-brand-blue text-white max-sm:hidden" aria-labelledby="s{{ $n }}">
     <div class="container-x py-[45px] lg:pb-[90px] lg:pt-[60px]">
         <h2 id="s{{ $n }}" class="ty-steps-title text-center uppercase">{{ $s['title'] }}</h2>
         <ol class="mx-auto mt-[58px] grid w-[15.625rem] gap-5 sm:w-auto sm:grid-cols-2 md:grid-cols-3 lg:mt-[50px] xl:max-w-[73.125rem] xl:grid-cols-5">

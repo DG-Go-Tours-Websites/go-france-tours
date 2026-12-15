@@ -12,6 +12,14 @@
 .ty-article-meta { font-family: var(--font-sans); font-weight: 600; font-size: 1.1875rem; line-height: 1.5; text-wrap: wrap; }
 .ty-article-title { font-family: var(--font-sans); font-weight: 600; font-size: 2.5rem; line-height: 1.2; text-wrap: wrap; }
 .ty-articles-title { font-family: var(--font-sans); font-weight: 400; font-size: 1.875rem; line-height: 1.2; text-wrap: wrap; }
+/* A blog post on phones */
+@media (max-width: 39.99rem) {
+    .ty-article-title { font-size: 1.875rem; line-height: 1.25; text-wrap: balance; }
+    .ty-article-meta { font-size: 0.9375rem; }
+    .ty-article-body p, .ty-article-body li { font-size: 1.0625rem; line-height: 1.65; }
+    .ty-article-body h2 { margin-top: 2.25rem; }
+    .ty-article-body li + li { margin-top: 0.625rem; }
+}
 .ty-booking-card-text { font-family: var(--font-lato); font-weight: 400; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
 .ty-booking-card-title { font-family: var(--font-playfair); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-wrap: wrap; }
 .ty-booking-lead { font-family: var(--font-manrope); font-weight: 400; font-size: 1rem; line-height: 1.2; text-wrap: wrap; }
@@ -112,10 +120,10 @@
 .ty-post-meta { font-family: var(--font-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.5; text-wrap: wrap; }
 .ty-post-more { font-family: sans-serif; font-weight: 600; font-size: 1rem; line-height: 1; text-wrap: wrap; }
 .ty-post-title { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; line-height: 1.3; text-wrap: wrap; }
-.ty-review-more { font-family: sans-serif; font-weight: 600; font-size: 1rem; line-height: 1; text-wrap: wrap; }
 .ty-review-name { font-family: var(--font-sans); font-weight: 500; font-size: 1rem; line-height: 1; text-wrap: wrap; }
 .ty-review-quote { font-family: var(--font-tight); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; text-wrap: wrap; }
 .ty-reviews-rating { font-family: var(--font-sans); font-weight: 300; font-size: 0.75rem; line-height: 1.2; text-wrap: wrap; }
+.ty-legal-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
 .ty-reviews-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.5625rem; line-height: 1.2; text-wrap: wrap; }
 .ty-showing { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; line-height: 1.5; text-wrap: wrap; }
 .ty-step-num { font-family: var(--font-sans); font-weight: 300; font-size: 1.875rem; line-height: 1.2; text-wrap: wrap; }
@@ -224,6 +232,7 @@
     .ty-point-title { font-family: var(--font-manrope); font-weight: 600; font-size: 1rem; line-height: 1.2; }
     .ty-point-title-b { font-family: var(--font-manrope); font-weight: 600; font-size: 1rem; line-height: 1.2; }
     .ty-reviews-rating { font-family: var(--font-sans); font-weight: 300; font-size: 0.875rem; line-height: 1.2; }
+    .ty-legal-reviews-title { font-family: var(--font-sans); font-weight: 700; font-size: 2.5rem; line-height: 1.2; }
     .ty-reviews-title { font-family: var(--font-serif); font-weight: 600; font-size: 2.5rem; line-height: 1.2; }
     .ty-step-num { font-family: var(--font-sans); font-weight: 300; font-size: 1.75rem; line-height: 1.2; }
     .ty-step-text { font-family: var(--font-sans); font-weight: 400; font-size: 1.1875rem; line-height: 1.5; }
