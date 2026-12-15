@@ -326,7 +326,8 @@ document.addEventListener('DOMContentLoaded', initCarousels);
  | autoplays every 5s (paused on hover/focus, stopped once the visitor
  | uses it, off with reduced motion), swipes, one bar per package.
  | data-loop-carousel="(media query)" limits it to matching screens
- | (the tour type cards: phones only, a grid everywhere else).
+ | (the home tour type, review and booking cards: phones only);
+ | data-autoplay="off" leaves it still until the visitor moves it.
  * ------------------------------------------------------------------ */
 function initLoopCarousels() {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,7 +350,7 @@ function initLoopCarousels() {
         root.querySelectorAll('.tour-arrow').forEach((a) => { a.hidden = false; });
         root.classList.add('is-looping');
 
-        let i = 0, timer = null, stopped = calm, hover = false, focus = false;
+        let i = 0, timer = null, stopped = calm || root.dataset.autoplay === 'off', hover = false, focus = false;
         const mod = (v) => ((v % n) + n) % n;
         const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
         const step = () => slides[0].offsetWidth + gap();

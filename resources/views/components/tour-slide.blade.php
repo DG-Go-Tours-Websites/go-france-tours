@@ -1,5 +1,5 @@
 {{-- One slide of the home page "Top All-Inclusive Tours" carousels, measured on gofrancetours.com: grey card, 300px photo
-     (240px on phones) with the discount and "booked this month" pills, title and price, inclusions, quote button. --}}
+     (240px on phones) with the discount and "booked this month" pills, title and price, inclusions (not on phones), quote button. --}}
 @props(['package'])
 @php
     $p = $package;
@@ -13,8 +13,8 @@
     </div>
     <div class="flex flex-1 flex-col p-5 text-brand-navy">
         <p class="hidden h-[27px] items-center gap-1 font-tight text-sm uppercase md:flex"><x-icon name="calendar" class="size-[22px] shrink-0 text-brand-red"/> Custom built itinerary</p>
-        <div class="flex min-h-14 items-start justify-between gap-3 md:mt-2.5">
-            <h4 class="mt-1 max-w-[58%] text-xl font-bold capitalize leading-[1.2] md:mt-1.5 md:text-lg"><a href="{{ $p->url() }}" class="hover:text-brand-red">{{ $p->title }}</a></h4>
+        <div class="flex min-h-14 items-start justify-between gap-3 max-sm:gap-2 md:mt-2.5">
+            <h4 class="mt-1 max-w-[58%] max-sm:max-w-none text-xl font-bold capitalize leading-[1.2] md:mt-1.5 md:text-lg"><a href="{{ $p->url() }}" class="hover:text-brand-red">{{ $p->title }}</a></h4>
             <p class="shrink-0 text-right">
                 @if($p->hasSale())<span class="block text-sm font-medium leading-[17px] text-brand-blue line-through">From ${{ number_format($p->price_was) }}</span>@endif
                 <span class="mt-2.5 block font-tight text-2xl font-bold leading-[29px]">{{ $p->price_from ? '$'.number_format($p->price_from) : 'Price on request' }}</span>
@@ -24,8 +24,8 @@
             <p class="mt-5 flex h-[21px] items-center gap-[3px] font-tight text-xs uppercase md:text-sm"><svg viewBox="0 0 24 24" class="ml-0.5 size-[18px] shrink-0 text-brand-star-yellow" aria-hidden="true"><path fill="currentColor" d="m12 1.500 3.200 6.700 7.300.9-5.400 5.100 1.400 7.300L12 17.900l-6.500 3.600 1.400-7.300L1.500 9.100l7.300-.9z"/></svg> {{ $p->review_count }} Customer Reviews</p>
         @endif
         @if($included)
-            <p class="mt-[17px] text-base font-bold leading-[19px] md:mt-5">Package Inclusions:</p>
-            <ul class="mt-5 grid grid-cols-2 gap-y-[15px] font-tight text-sm leading-[17px]">
+            <p class="mt-[17px] text-base font-bold leading-[19px] max-sm:hidden md:mt-5">Package Inclusions:</p>
+            <ul class="mt-5 grid grid-cols-2 gap-y-[15px] font-tight text-sm leading-[17px] max-sm:hidden">
                 @foreach($included as $line)<li><span aria-hidden="true">✓</span> {{ $line }}</li>@endforeach
             </ul>
         @endif

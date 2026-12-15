@@ -8,8 +8,11 @@
     preg_match('/^(.*?)\s*(?:\*(.+?)\*)?\s*$/u', $copy('hero_h1'), $h1);
 @endphp
 @include('partials.fr.survey-hero', ['title' => $h1[1] ?? $copy('hero_h1'), 'accent' => $h1[2] ?? null, 'sub' => $copy('hero_sub'), 'photo' => $page->data['hero_image'] ?? null, 'design' => 'home-hero', 'stats' => true, 'badge' => 'Excellent • 182+ reviews on Google'])
-@include('partials.fr.trust')
-@include('partials.fr.ticker')
+{{-- The four promises and the moving package names are not on the source's phone home page (other pages keep them). --}}
+<div class="max-sm:hidden">
+    @include('partials.fr.trust')
+    @include('partials.fr.ticker')
+</div>
 
 {{-- Two equal columns measured on the source (1390px wide, 40px gap): the photo stretches to the height of the text,
      and the headline wraps inside 395px. On phones the photo is a fixed 260px strip above the text. --}}
@@ -34,8 +37,8 @@
         <h2 id="ways-title" class="ty-ways-title mx-auto max-w-[266px] md:max-w-none">{{ $copy('tours_title') }}</h2>
         <p class="ty-ways-lead mx-auto mt-2.5 max-w-[310px] text-ink-soft md:mt-5 md:max-w-[775px]">{!! str_replace(e($site['brand_name']), '<strong>'.e($site['brand_name']).'</strong>', e($copy('tours_intro'))) !!}</p>
         <div class="mt-[54px] md:mt-[94px]" data-loop-carousel="(max-width: 39.99rem)" data-dot-label="tour type" role="group" aria-label="Tour types">
-        <div class="ways-viewport" data-loop-view>
-        <ul class="ways-track text-left sm:grid sm:gap-[30px] md:max-[1025px]:mx-auto md:max-[1025px]:max-w-[326px] min-[1025px]:grid-cols-3" data-loop-track>
+        <div class="peek-viewport" data-loop-view>
+        <ul class="peek-track text-left sm:grid sm:gap-[30px] md:max-[1025px]:mx-auto md:max-[1025px]:max-w-[326px] min-[1025px]:grid-cols-3" data-loop-track>
             @foreach($tourTypes as $t)
                 @php $reviews = ['self-drive' => 24, 'chauffeur-driven' => 28, 'coach-tours' => 25][$t->slug] ?? null; @endphp
                 <li class="flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_5px_20px_-6px_rgb(0_0_0/0.18)]">
@@ -60,15 +63,18 @@
             @endforeach
         </ul>
         </div>
-        <div class="ways-dots" data-dots></div>
+        <div class="peek-dots" data-dots></div>
         </div>
     </div>
 </section>
 
-@include('partials.fr.why')
+<div class="max-sm:hidden">
+    @include('partials.fr.why')
+</div>
 
 {{-- Measured on the source: three bands (cream, white, cream), a tour type tile beside a looping carousel (two cards
-     from 1024px, one below), tile on the right in the middle row. The first row's bars are thinner, as on the source. --}}
+     from 1024px, one below), tile on the right in the middle row. The first row's bars are thinner, as on the source.
+     Phones have no carousel: every package of the type, stacked under the tile, five to a page with a count. --}}
 <section aria-labelledby="top-title">
     <div class="bg-brand-cream">
         <div class="mobile-center container-x pt-[45px] md:pt-[90px]">
@@ -77,7 +83,7 @@
         </div>
     </div>
     @foreach($tourTypes as $t)
-        @php $rows = $packages->where('tour_type_id', $t->id)->take(6)->values(); $flip = $loop->iteration === 2; @endphp
+        @php $all = $packages->where('tour_type_id', $t->id)->values(); $rows = $all->take(6); $flip = $loop->iteration === 2; @endphp
         @continue($rows->isEmpty())
         <div class="{{ $flip ? 'bg-white' : 'bg-brand-cream' }}">
             <div class="container-x grid gap-5 pb-[45px] md:pb-[90px] {{ $loop->first ? 'pt-[30px] md:pt-[50px]' : 'pt-[75px] md:pt-[120px]' }} {{ $flip ? 'md:max-[1025px]:grid-cols-[3fr_2fr] min-[1025px]:grid-cols-[863fr_437fr]' : 'md:max-[1025px]:grid-cols-[2fr_3fr] min-[1025px]:grid-cols-[437fr_863fr]' }}">
@@ -90,7 +96,7 @@
                     <h3 class="ty-tile-title mt-3">{{ $tileTitle }}</h3>
                     <p class="ty-tile-text mt-1 text-sm">{{ $tileLine }}</p>
                 </a>
-                <div class="tour-carousel {{ $loop->first ? '' : 'tour-carousel-bold' }}" data-loop-carousel role="group" aria-roledescription="carousel" aria-label="{{ $t->name }} packages">
+                <div class="tour-carousel max-sm:hidden {{ $loop->first ? '' : 'tour-carousel-bold' }}" data-loop-carousel="(min-width: 40rem)" role="group" aria-roledescription="carousel" aria-label="{{ $t->name }} packages">
                     <div class="tour-viewport">
                         <ul class="tour-track">
                             @foreach($rows as $p)<x-tour-slide :package="$p"/>@endforeach
@@ -100,6 +106,7 @@
                     <button type="button" class="tour-arrow tour-arrow-next" data-step="1" aria-label="Next package" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
                     <div class="tour-dots" data-dots></div>
                 </div>
+                @include('partials.fr.package-pages', ['list' => $all, 'label' => $t->name])
             </div>
         </div>
     @endforeach
@@ -107,8 +114,8 @@
 
 @include('partials.fr.counters')
 
-{{-- Measured on the source: three columns 20px apart, each a 270px and a 500px tile in alternating order; a carousel on phones. --}}
-<section aria-labelledby="gallery-title">
+{{-- Measured on the source: three columns 20px apart, each a 270px and a 500px tile in alternating order. Hidden on phones, as on the source. --}}
+<section class="max-sm:hidden" aria-labelledby="gallery-title">
     <div class="container-x pt-[30px] pb-[30px] text-center md:py-[90px]" x-data="autoSlide(5000)">
         <h2 id="gallery-title" class="ty-gallery-title text-brand-blue">Gallery</h2>
         <p class="ty-gallery-lead mx-auto mt-5 max-w-[900px] text-ink-soft">Step into the beauty of France through our gallery. Each photo tells a story of breathtaking landscapes, vibrant culture, and unforgettable adventures</p>
@@ -125,8 +132,10 @@
     </div>
 </section>
 
-@include('partials.fr.reviews', ['testimonials' => $testimonials, 'stack' => true])
-@include('partials.fr.booking')
+@include('partials.fr.reviews', ['testimonials' => $testimonials, 'peek' => true])
+@include('partials.fr.booking', ['peek' => true])
 @include('partials.fr.partners')
-@include('partials.fr.articles', ['posts' => $posts])
+<div class="max-sm:hidden">
+    @include('partials.fr.articles', ['posts' => $posts])
+</div>
 @endsection

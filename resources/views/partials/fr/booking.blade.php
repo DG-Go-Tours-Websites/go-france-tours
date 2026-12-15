@@ -1,10 +1,13 @@
 {{-- Measured on the source: 1290px wide, four shadowed cards 20px apart (first one blue), each a 48px icon badge, title
-     and text; two per row on tablets, a swipe row on phones. The icons are the source's own SVGs. --}}
+     and text; two per row on tablets, a swipe row on phones. The icons are the source's own SVGs.
+     $peek (home): on phones a looping slider with bars, the next card peeking in. It does not move by itself. --}}
+@php $peek = $peek ?? false; @endphp
 <section class="bg-brand-cream" aria-labelledby="booking-title">
     <div class="mx-auto w-full max-w-[1330px] px-5 py-[45px] md:py-[90px]">
         <h2 id="booking-title" class="ty-booking-title mx-auto max-w-[640px] text-center text-brand-blue max-md:tracking-[-1px]">Stress-Free Payments with Our Simple Online Booking System</h2>
         <p class="ty-booking-lead mx-auto mt-5 max-w-[901px] text-center text-ink-soft">Planning a group trip to France should be simple. Our secure online booking system makes payments easy, organized, and worry-free.</p>
-        <ol class="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto py-2.5 md:mt-12 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4">
+        @if($peek)<div class="mt-8 md:mt-12" data-loop-carousel="(max-width: 39.99rem)" data-autoplay="off" data-dot-label="card" role="group" aria-label="Online booking benefits"><div class="peek-viewport peek-booking" data-loop-view>@endif
+        <ol class="{{ $peek ? 'peek-track sm:flex sm:snap-x sm:snap-mandatory sm:gap-5 sm:overflow-x-auto sm:py-2.5' : 'mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto py-2.5 md:mt-12' }} md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4" @if($peek) data-loop-track @endif>
             @foreach([
                 ['No More Payment Hassles', 'Each traveler pays individually online — no collecting or tracking funds.', '#EE9B00', 'bg-[#ee9b00]/15 border-[#ee9b00]/30',
                     '<rect x="2" y="6" width="18" height="13" rx="2"/><path d="M6 6V5a5 5 0 0 1 10 0v1"/><circle cx="11" cy="13" r="1.5"/>'],
@@ -24,5 +27,6 @@
                 </li>
             @endforeach
         </ol>
+        @if($peek)</div><div class="peek-dots peek-booking" data-dots></div></div>@endif
     </div>
 </section>

@@ -109,7 +109,10 @@
     --color-brand-red: #bf3e28;
     --color-brand-red-dark: #9e3220;
     --color-brand-blue: #3b537f;
-    --color-brand-dot: #697b9d;   /* slider bars under the home tour type cards on phones */
+    --color-brand-dot: #697b9d;   /* bars under the phone home sliders */
+    --color-brand-dot-booking: #728997;
+    --color-brand-page-link: #0973bd;   /* page arrows under the phone home package lists */
+    --color-brand-page-text: #6b5d4f;   /* page numbers there */
     --color-brand-navy: #2f4468;
     --color-brand-navy-soft: #3b537f;
     --color-brand-navy-dark: #203646;
@@ -264,20 +267,30 @@
 
     /* Home page package carousels, measured on the source: 30px between cards (two from 1024px), square slate arrows on
        the edges from 768px, flat bars underneath. Without JavaScript the row simply scrolls. */
-    /* Home tour type cards on phones: a looping slider with the next card peeking in (measured on the source:
-       280px card inset 35px, 30px gap, 20px of the next one showing, 30x4px bars). From 640px they are the grid set in the view. */
+    /* Home phone sliders (data-loop-carousel): one card, the next one peeking in, bars underneath, measured on the
+       source. Defaults are the tour type cards (280px card inset 35px, 30px gap); .peek-reviews and .peek-booking
+       change the numbers. From 640px the track is whatever the view's sm:/md: classes make it. */
     @media (max-width: 39.99rem) {
-        .ways-viewport { overflow-x: auto; margin-inline: 9px; padding: 0 0 6px 10px; scrollbar-width: none; }
-        .is-looping .ways-viewport { overflow: hidden; touch-action: pan-y; }
-        .ways-track { display: flex; gap: 30px; width: calc(100% - 50px); }
-        .ways-track > li { flex: 0 0 100%; min-width: 0; }
-        .ways-dots { display: flex; justify-content: center; }
-        .ways-dots button { display: grid; align-items: center; width: 42px; height: 14px; padding-inline: 6px; cursor: pointer; }
-        .ways-dots button::before { content: ''; height: 4px; background: var(--color-brand-dot); opacity: .2; }
-        .ways-dots button[aria-current="true"]::before { opacity: 1; }
+        .peek-viewport { overflow-x: auto; margin: 0 9px; padding: 0 0 6px 10px; scrollbar-width: none; }
+        .is-looping .peek-viewport { overflow: hidden; touch-action: pan-y; }
+        .peek-track { display: flex; gap: 30px; width: calc(100% - 50px); }
+        .peek-track > * { flex: 0 0 100%; min-width: 0; }
+        .peek-track ~ * { display: none !important; }
+        .peek-dots { display: flex; justify-content: center; }
+        .peek-dots button { display: grid; align-items: center; width: 42px; height: 14px; padding-inline: 6px; cursor: pointer; }
+        .peek-dots button::before { content: ''; height: 4px; background: var(--color-brand-dot); opacity: .2; }
+        .peek-dots button[aria-current="true"]::before { opacity: 1; }
+        .peek-viewport.peek-reviews { margin-inline: 0; padding: 0 0 15px 9px; }
+        .peek-reviews .peek-track { width: calc(100% - 49px); }
+        .peek-dots.peek-reviews button { width: 56px; padding-inline: 8px; }
+        .peek-dots.peek-reviews button::before { background: #fff; }
+        .peek-viewport.peek-booking { margin: 0 0 0 -10px; padding: 10px 0 25px 10px; }
+        .peek-booking .peek-track { gap: 10px; width: calc(100% - 40px); }
+        .peek-dots.peek-booking button { width: 52px; }
+        .peek-dots.peek-booking button::before { background: var(--color-brand-dot-booking); }
     }
     @media (min-width: 40rem) {
-        .ways-track > .is-clone, .ways-dots { display: none !important; }
+        .peek-track > .is-clone, .peek-dots { display: none !important; }
     }
 
     .tour-carousel { position: relative; min-width: 0; display: flex; flex-direction: column; }
