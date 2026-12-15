@@ -305,6 +305,7 @@
         .peek-booking .peek-track { gap: 10px; width: calc(100% - 40px); }
         .peek-dots.peek-booking button { width: 52px; }
         .peek-dots.peek-booking button::before { background: var(--color-brand-dot-booking); }
+        .peek-dots.peek-lightcards button::before { background: var(--color-brand-blue); }
     }
     @media (min-width: 40rem) {
         .peek-track > .is-clone, .peek-dots { display: none !important; }

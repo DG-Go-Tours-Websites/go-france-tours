@@ -4,7 +4,7 @@
      profile (name header over a blue card: Testimonials). $testimonials, $title and $rating are optional.
      $backdrop (About, Why Us, Blog): the dark variant's photo, faint under a 90% white wash.
      $full (Why Us, Blog): the source's larger cards, whole quote, date on the right.
-     $peek (home, Coach Tours, Why Us): on phones a looping slider, whole quotes (measured on the source). The next card
+     $peek (home, Coach Tours, Why Us, package pages): on phones a looping slider, whole quotes (measured on the source). The next card
      peeks in, except with $full (Why Us), which shows one card at a time. --}}
 @php
     $items = $testimonials ?? \App\Models\Testimonial::forPage();
@@ -15,7 +15,7 @@
     $peek = $peek ?? false;
     $legal = $legal ?? false;   // Terms and Privacy: the source's white cards with round photo, a slider on phones
     $one = $one ?? false;   // Contact: one card at a time on phones, as the source, with the faint photo only on phones
-    $peekClass = $legal ? 'peek-legal' : (($full || $one) ? 'peek-one' : 'peek-reviews');
+    $peekClass = $legal ? 'peek-legal' : (($full || $one) ? 'peek-one' : 'peek-reviews'.($variant === 'light' ? ' peek-lightcards' : ''));   // light cards (package pages): blue bars on the cream band
     $slide = $peek || $legal;
     $band = ['dark' => 'bg-brand-night text-white lg:[clip-path:inset(0)]', 'plain' => 'bg-white', 'light' => 'bg-brand-cream', 'profile' => 'bg-white'][$variant];
 @endphp
@@ -32,7 +32,7 @@
             <x-design-picture name="reviews-bg" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover lg:fixed lg:h-screen"/>
             <div class="absolute inset-x-0 -inset-y-px -z-10 bg-brand-night/90"></div>
         @endif
-        <div @class(['container-x', 'py-[65px] md:pb-[100px] md:pt-[110px]' => $full, 'py-[45px] md:py-[90px]' => ! $full && ! $legal, 'py-[50px] md:pb-[100px] md:pt-[110px] md:!max-w-[calc(1290px+3rem)]' => $legal, 'max-sm:!pt-[65px]' => $peek, 'max-sm:!pb-[65px]' => $one])>
+        <div @class(['container-x', 'py-[65px] md:pb-[100px] md:pt-[110px]' => $full, 'py-[45px] md:py-[90px]' => ! $full && ! $legal, 'py-[50px] md:pb-[100px] md:pt-[110px] md:!max-w-[calc(1290px+3rem)]' => $legal, 'max-sm:!pt-[65px]' => $peek && $variant !== 'light', 'max-sm:!pb-[65px]' => $one])>
             <h2 id="reviews-title" class="{{ $legal ? 'ty-legal-reviews-title' : 'ty-reviews-title' }} mx-auto max-w-2xl text-center {{ $variant === 'dark' ? '' : 'text-brand-blue' }}">{{ $title ?? 'What Travelers Are Saying About Our Tours' }}</h2>
             @if(in_array($variant, ['dark', 'plain'], true) && ($site['google_rating_enabled'] ?? '0') === '1')
                 @php $line = $rating ?? 'Excellent • '.(($site['google_reviews_count'] ?? '') ?: '586').'+ Reviews on Google'; @endphp
@@ -63,7 +63,7 @@
                             <p class="mt-[15px] flex items-center justify-center gap-2.5 text-xs leading-6 text-[#4285f4]"><x-design-picture name="google-g" class="size-[15px]" alt=""/>@if($google)<a href="{{ $google }}" target="_blank" rel="noopener">See it on Google</a>@else See it on Google @endif</p>
                         </figure>
                     @elseif($variant === 'light')
-                        <figure class="relative flex w-[85%] shrink-0 snap-start flex-col items-center rounded-lg bg-white p-6 text-center shadow-md sm:w-[45%] lg:w-[31.8%]">
+                        <figure class="relative flex {{ $peek ? '' : 'w-[85%]' }} shrink-0 snap-start flex-col items-center rounded-lg bg-white p-6 text-center shadow-md sm:w-[45%] lg:w-[31.8%]">
                             <span class="absolute top-2 right-4 font-serif text-6xl leading-none text-star" aria-hidden="true">&rdquo;</span>
                             @if($r->photo)<x-picture :path="$r->photo" alt="" sizes="4rem" class="size-16 rounded-full object-cover"/>@endif
                             <figcaption class="mt-3"><span class="ty-review-name block font-bold text-brand-blue">{{ $r->name }}</span>@if($r->source)<span class="block text-xs text-ink-soft">{{ $r->source }}</span>@endif</figcaption>

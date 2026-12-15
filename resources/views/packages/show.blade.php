@@ -157,5 +157,5 @@
 
 @if($p->faqs->isNotEmpty())@include('partials.fr.faqs', ['faqs' => $p->faqs, 'title' => 'Questions about this trip'])@endif
 
-@include('partials.fr.story-tail', ['reviews' => 'light'])
+@include('partials.fr.story-tail', ['reviews' => 'light', 'peek' => true])   {{-- phones: reviews and booking cards are looping sliders, the next card peeking in --}}
 @endsection
