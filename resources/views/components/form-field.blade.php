@@ -27,7 +27,7 @@
     @else
         <input id="{{ $id }}" type="{{ $hideLabel && $type === 'date' && ! $current ? 'text' : $type }}" name="{{ $name }}" value="{{ $current }}" class="field-input"
                placeholder="{{ $ph }}" @if($hideLabel && $type === 'date') onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" @endif @required($required) @if($autocomplete) autocomplete="{{ $autocomplete }}" @endif @if($min) min="{{ $min }}" @endif
-               maxlength="150" aria-describedby="{{ $id }}-err" :aria-invalid="errors.{{ $name }} ? 'true' : 'false'">
+               maxlength="150" @if($type === 'tel') inputmode="numeric" @endif aria-describedby="{{ $id }}-err" :aria-invalid="errors.{{ $name }} ? 'true' : 'false'">
     @endif
 
     @if($hint)<p class="text-xs text-ink-soft mt-1">{{ $hint }}</p>@endif

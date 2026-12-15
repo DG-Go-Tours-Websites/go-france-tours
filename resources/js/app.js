@@ -175,19 +175,28 @@ Alpine.data('enquiryForm', (opts = {}) => ({
         ['focus', 'click'].forEach((ev) => sel.addEventListener(ev, () => { if (!input.value.trim()) input.value = `${dial()} `; }));
         input.addEventListener('focus', () => { if (!input.value.trim()) input.value = `${dial()} `; });
         input.addEventListener('blur', () => { if (!onlyDial()) this.checkPhone(); });
-        input.addEventListener('input', () => { if (this.errors.phone) this.checkPhone(); });
+        // Numbers only: letters and symbols are removed as they are typed or pasted. The dial code in front ("+1 ") stays.
+        const digitsOnly = () => {
+            const old = input.value, v = old.trimStart(), d = dial();
+            let out;
+            if (d && v.startsWith(d)) { const rest = v.slice(d.length).replace(/\D/g, ''); out = d + (rest ? ` ${rest}` : (/\s$/.test(v) ? ' ' : '')); }
+            else if (v.startsWith('+')) out = '+' + v.replace(/\D/g, '');
+            else out = v.replace(/\D/g, '');
+            if (out === old) return;
+            const pos = input.selectionStart, removed = old.length - out.length;
+            input.value = out;
+            if (removed > 0 && pos !== null) input.setSelectionRange(Math.max(0, pos - removed), Math.max(0, pos - removed));
+        };
+        input.addEventListener('input', () => { digitsOnly(); if (this.errors.phone) this.checkPhone(); });
         this.checkPhone = () => {
             const [d, min, max] = table[sel.value] || ['', 4, 14];
-            const country = (sel.options[sel.selectedIndex]?.text || '').replace(/\s*\(.*$/, '');
             let digits = input.value.replace(/\D/g, '');
             const dd = d.replace(/\D/g, '');
             if (input.value.trim().startsWith('+') && digits.startsWith(dd)) digits = digits.slice(dd.length);
             if (sel.value !== 'IT') digits = digits.replace(/^0+/, '');
-            const expect = min === max ? `${min} digits` : `${min} to ${max} digits`;
             let msg = '';
             if (!digits.length) msg = 'Please enter your phone number.';
-            else if (digits.length < min) msg = `This number is too short. Numbers in ${country} have ${expect} after ${d}.`;
-            else if (digits.length > max) msg = `This number is too long. Numbers in ${country} have ${expect} after ${d}.`;
+            else if (digits.length < min || digits.length > max) msg = 'Please use a correct phone number.';
             const { phone, ...others } = this.errors;
             this.errors = msg ? { ...others, phone: [msg] } : others;
             return !msg;
