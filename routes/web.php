@@ -63,5 +63,8 @@ foreach (['tour-type' => 'packages.index', 'interests' => 'packages.index', 'cat
 // Landing pages copied from gofrancetours.com: /{slug} (pages.slug; Admin > Pages). Keep last.
 Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '[a-z0-9][a-z0-9-]*')->name('pages.show');
 
+// The admin sign-in at a custom address (Admin > Security) is POSTed here; any other path is a 404.
+Route::post('/{slug}', [PageController::class, 'loginSubmit'])->where('slug', '[a-z0-9][a-z0-9-]*')->middleware('throttle:admin-login');
+
 // Unknown URLs run through the web middleware (session, CSRF) so the custom 404 page can show the enquiry modal.
 Route::fallback(fn () => abort(404));

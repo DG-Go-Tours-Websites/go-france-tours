@@ -23,11 +23,11 @@ class AdminUser extends Authenticatable
 
     protected $guarded = [];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'two_factor_secret_enc', 'two_factor_recovery_enc'];
 
     protected function casts(): array
     {
-        return ['password' => 'hashed', 'last_login_at' => 'datetime'];
+        return ['password' => 'hashed', 'last_login_at' => 'datetime', 'two_factor_confirmed_at' => 'datetime', 'password_changed_at' => 'datetime'];
     }
 
     public function isEditor(): bool
@@ -48,6 +48,10 @@ class AdminUser extends Authenticatable
         }
         // History is read-only for Editors: its restore routes and the Trash stay closed to them
         if (in_array($routeName, ['admin.dashboard', 'admin.logout', 'admin.history.index', 'admin.history.show'], true)) {
+            return true;
+        }
+        // "My security" (own password, 2FA, passkeys) is for everyone
+        if (str_starts_with((string) $routeName, 'admin.account.')) {
             return true;
         }
         $parts = explode('.', (string) $routeName);

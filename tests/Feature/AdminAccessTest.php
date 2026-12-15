@@ -44,6 +44,7 @@ class AdminAccessTest extends TestCase
 
     public function test_admin_login_is_throttled(): void
     {
+        \App\Models\Setting::put('sec_lockout_enabled', '0'); // the per-minute throttle on its own (the IP lockout has its own tests)
         for ($i = 0; $i < 5; $i++) {
             $this->post('/admin/login', ['email' => 'x@example.com', 'password' => 'bad'])->assertStatus(302);
         }

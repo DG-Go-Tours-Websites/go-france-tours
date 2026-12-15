@@ -6,13 +6,40 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('admin')->name('admin.')->group(function () {
     // Auth (throttled)
     Route::middleware('guest:admin')->group(function () {
-        Route::get('login', [Admin\AuthController::class, 'showLogin'])->name('login');
-        Route::post('login', [Admin\AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.submit');
+        Route::get('login', [Admin\AuthController::class, 'showLogin'])->middleware('admin.ip')->name('login');
+        Route::post('login', [Admin\AuthController::class, 'login'])->middleware(['throttle:admin-login', 'admin.ip'])->name('login.submit');
+        // second step (authenticator code / backup code) and sign in with a passkey
+        Route::get('two-factor', [Admin\AuthController::class, 'showTwoFactor'])->middleware('admin.ip')->name('two-factor');
+        Route::post('two-factor', [Admin\AuthController::class, 'twoFactor'])->middleware(['throttle:admin-login', 'admin.ip'])->name('two-factor.submit');
+        Route::post('passkey/options', [Admin\AuthController::class, 'passkeyOptions'])->middleware(['throttle:30,1', 'admin.ip'])->name('passkey.options');
+        Route::post('passkey/login', [Admin\AuthController::class, 'passkeyLogin'])->middleware(['throttle:admin-login', 'admin.ip'])->name('passkey.login');
     });
 
-    Route::middleware(['auth:admin', 'admin.role'])->group(function () {
+    Route::middleware(['auth:admin', 'admin.role', 'admin.setup'])->group(function () {
         Route::post('logout', [Admin\AuthController::class, 'logout'])->name('logout');
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
+
+        // My security (every admin user): password, authenticator app, passkeys
+        Route::prefix('account')->name('account.')->middleware('throttle:30,1')->group(function () {
+            Route::get('security', [Admin\AccountSecurityController::class, 'show'])->name('security');
+            Route::post('password', [Admin\AccountSecurityController::class, 'password'])->name('password');
+            Route::post('two-factor/start', [Admin\AccountSecurityController::class, 'start'])->name('two-factor.start');
+            Route::post('two-factor/confirm', [Admin\AccountSecurityController::class, 'confirm'])->name('two-factor.confirm');
+            Route::post('two-factor/cancel', [Admin\AccountSecurityController::class, 'cancel'])->name('two-factor.cancel');
+            Route::post('two-factor/disable', [Admin\AccountSecurityController::class, 'disable'])->name('two-factor.disable');
+            Route::post('two-factor/codes', [Admin\AccountSecurityController::class, 'newCodesAction'])->name('two-factor.codes');
+            Route::post('passkeys/options', [Admin\AccountSecurityController::class, 'passkeyOptions'])->name('passkeys.options');
+            Route::post('passkeys', [Admin\AccountSecurityController::class, 'passkeyStore'])->name('passkeys.store');
+            Route::delete('passkeys/{passkey}', [Admin\AccountSecurityController::class, 'passkeyDestroy'])->name('passkeys.destroy');
+        });
+
+        // Admin > Security (administrators only)
+        Route::get('security', [Admin\SecurityController::class, 'edit'])->name('security.edit');
+        Route::put('security', [Admin\SecurityController::class, 'update'])->name('security.update');
+        Route::post('security/blocks', [Admin\SecurityController::class, 'block'])->name('security.block');
+        Route::delete('security/blocks/{block}', [Admin\SecurityController::class, 'unblock'])->name('security.unblock');
+        Route::post('security/network-test', [Admin\SecurityController::class, 'networkTest'])->name('security.network-test');
+        Route::post('users/{user}/reset-security', [Admin\SecurityController::class, 'resetUser'])->name('users.reset-security');
 
         // Enquiries
         Route::get('enquiries/export', [Admin\EnquiryController::class, 'export'])->name('enquiries.export');

@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\AdminUser;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
+use App\Support\Security\Sec;
 
 class AdminUserController extends AdminController
 {
@@ -24,7 +24,7 @@ class AdminUserController extends AdminController
         $d = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', 'unique:admin_users,email'],
-            'password' => ['required', 'confirmed', Password::min(12)],
+            'password' => ['required', 'confirmed', Sec::passwordRule(), Sec::passwordNotPersonal($request->input('email'), $request->input('name'))],
             'role' => ['required', Rule::in(array_keys(AdminUser::ROLES))],
         ]);
         AdminUser::create($d);
@@ -42,7 +42,7 @@ class AdminUserController extends AdminController
         $d = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', 'unique:admin_users,email,'.$user->id],
-            'password' => ['nullable', 'confirmed', Password::min(12)],
+            'password' => ['nullable', 'confirmed', Sec::passwordRule(), Sec::passwordNotPersonal($request->input('email'), $request->input('name'))],
             'role' => ['required', Rule::in(array_keys(AdminUser::ROLES))],
         ]);
         if ($d['role'] !== AdminUser::ROLE_ADMIN && $user->role === AdminUser::ROLE_ADMIN && AdminUser::where('role', AdminUser::ROLE_ADMIN)->count() <= 1) {
@@ -51,6 +51,7 @@ class AdminUserController extends AdminController
         $user->fill(['name' => $d['name'], 'email' => $d['email'], 'role' => $d['role']]);
         if (filled($d['password'] ?? null)) {
             $user->password = $d['password'];
+            $user->password_changed_at = now();
         }
         $user->save();
 

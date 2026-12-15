@@ -16,9 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append: [SecurityHeaders::class, MaintenanceMode::class, CaptureTracking::class]);
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        // With a custom sign-in address the admin must look like it does not exist to visitors who are not signed in.
+        $middleware->redirectGuestsTo(fn () => \App\Support\Security\Sec::loginPath() !== '' ? abort(404) : route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
-        $middleware->alias(['admin.role' => EnsureAdminRole::class]);
+        $middleware->alias(['admin.role' => EnsureAdminRole::class, 'admin.ip' => \App\Http\Middleware\AdminIpGuard::class, 'admin.setup' => \App\Http\Middleware\RequireSecuritySetup::class]);
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions) {

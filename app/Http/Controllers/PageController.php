@@ -77,8 +77,24 @@ class PageController extends Controller
     }
 
     /** /{slug}: a landing page copied from gofrancetours.com, or a content page (pages.slug). */
+    /** The admin sign-in at its custom address (Admin > Security): a single-segment path, so it is answered here, after every fixed route. */
+    private function customLogin(string $slug): bool
+    {
+        return \App\Support\Security\Sec::loginPath() !== '' && $slug === \App\Support\Security\Sec::loginPath();
+    }
+
+    public function loginSubmit(\Illuminate\Http\Request $request, string $slug)
+    {
+        abort_unless($this->customLogin($slug), 404);
+
+        return app(\App\Http\Middleware\AdminIpGuard::class)->handle($request, fn ($r) => app(\App\Http\Controllers\Admin\AuthController::class)->login($r));
+    }
+
     public function show(string $slug)
     {
+        if ($this->customLogin($slug)) {
+            return app(\App\Http\Middleware\AdminIpGuard::class)->handle(request(), fn ($r) => app(\App\Http\Controllers\Admin\AuthController::class)->showLogin($r));
+        }
         $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->first();
         if (! $page) {
             // gofrancetours.com publishes blog posts at /{slug}
