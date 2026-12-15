@@ -8,24 +8,24 @@
 @php $picked = array_filter((array) request('form')); @endphp
 <details id="export" class="mb-4 rounded-xl bg-white shadow" @if($errors->any() || session('export_error')) open @endif>
     <summary class="cursor-pointer select-none p-4 font-bold">Export to CSV&hellip; <span class="font-normal text-ink-soft">(choose the dates and forms)</span></summary>
-    <form method="GET" action="{{ route('admin.enquiries.export') }}" class="grid gap-4 border-t p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div><label class="field-label" for="x-from">From date</label><input id="x-from" type="date" name="from" value="{{ request('from') }}" class="field-input"></div>
-        <div><label class="field-label" for="x-to">To date</label><input id="x-to" type="date" name="to" value="{{ request('to') }}" class="field-input"></div>
-        <div><label class="field-label" for="x-status">Status</label>
-            <select id="x-status" name="status" class="field-input"><option value="">All statuses</option>@foreach(config('gofrance.statuses') as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select></div>
-        <div><label class="field-label" for="x-source">Source</label>
-            <select id="x-source" name="source" class="field-input"><option value="">All sources</option>@foreach($sources as $s)<option @selected(request('source') === $s)>{{ $s }}</option>@endforeach</select></div>
-        <fieldset class="sm:col-span-2 lg:col-span-4">
-            <legend class="field-label">Forms to include</legend>
-            <div class="mt-1 flex flex-wrap gap-x-6 gap-y-2">
-                @foreach($forms as $key => $label)
-                    <label class="inline-flex items-center gap-2 font-semibold"><input type="checkbox" name="form[]" value="{{ $key }}" class="h-5 w-5 accent-brand-red" @checked(! $picked || in_array($key, $picked, true))> {{ $label }}</label>
-                @endforeach
-            </div>
-            <p class="mt-1 text-xs text-ink-soft">Leave all ticked to include every form. Dates are inclusive; leave them empty for no limit.</p>
-            @error('to')<p class="field-error">{{ $message }}</p>@enderror
-        </fieldset>
-        <div class="sm:col-span-2 lg:col-span-4"><button class="btn btn-primary btn-sm">Download CSV</button></div>
+    <form method="GET" action="{{ route('admin.enquiries.export') }}" class="border-t border-gray-200 p-4">
+        {{-- the list's other filters travel with the export --}}
+        @foreach(['q', 'status', 'source'] as $carry)@if(request()->filled($carry))<input type="hidden" name="{{ $carry }}" value="{{ request($carry) }}">@endif @endforeach
+        @foreach($picked as $pf)<input type="hidden" name="form[]" value="{{ $pf }}">@endforeach
+        <div class="flex flex-wrap gap-4">
+            <div class="w-full sm:w-80"><label class="field-label" for="x-from">From</label><input id="x-from" type="date" name="from" value="{{ request('from') }}" class="field-input"></div>
+            <div class="w-full sm:w-80"><label class="field-label" for="x-to">To</label><input id="x-to" type="date" name="to" value="{{ request('to') }}" class="field-input"></div>
+        </div>
+        @error('to')<p class="field-error mt-2">{{ $message }}</p>@enderror
+        <p class="mt-4 text-sm text-ink-soft">Leave the dates empty to export everything. Each file has only the columns that form fills in. Counts are for the filters now applied.</p>
+        <ul class="mt-4 overflow-hidden rounded-lg border border-gray-200">
+            @foreach($forms as $key => $label)@if(($formCounts[$key] ?? 0) > 0)
+                <li class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3"><span><b>{{ $label }}</b> <span class="text-sm text-ink-soft">{{ $formCounts[$key] }} {{ \Illuminate\Support\Str::plural('enquiry', $formCounts[$key]) }}</span></span>
+                    <button type="submit" name="only" value="{{ $key }}" class="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold hover:bg-gray-50">Export CSV</button></li>
+            @endif @endforeach
+            <li class="flex items-center justify-between gap-3 bg-gray-50 px-4 py-3"><span><b>All forms</b> <span class="text-sm text-ink-soft">{{ $formCounts->sum() }} {{ \Illuminate\Support\Str::plural('enquiry', $formCounts->sum()) }}</span></span>
+                <button type="submit" class="rounded-lg bg-brand-navy px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-navy-dark">Export CSV</button></li>
+        </ul>
     </form>
 </details>
 <form method="GET" class="bg-white rounded-xl shadow p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6 items-end">

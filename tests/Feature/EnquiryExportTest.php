@@ -39,7 +39,7 @@ class EnquiryExportTest extends TestCase
 
     public function test_the_export_panel_lets_you_pick_dates_and_forms(): void
     {
-        $this->get('/admin/enquiries')->assertOk()->assertSee('Forms to include')->assertSee('Hero quiz')->assertSee('Contact page')->assertSee('name="form[]"', false);
+        $this->get('/admin/enquiries')->assertOk()->assertSee('Export to CSV')->assertSee('2 enquiries')->assertSee('1 enquiry')->assertSee('All forms')->assertSee('4 enquiries')->assertSee('name="only" value="hero_quiz"', false);
     }
 
     public function test_export_everything_when_nothing_is_chosen(): void
@@ -82,6 +82,43 @@ class EnquiryExportTest extends TestCase
     {
         $this->get('/admin/enquiries/export?from=2027-01-01')->assertRedirect()->assertSessionHas('export_error');
         $this->get('/admin/enquiries/export?from=2026-11-20&to=2026-11-01')->assertSessionHasErrors('to');
+    }
+
+    public function test_each_form_has_its_own_export_with_only_the_columns_it_fills_in(): void
+    {
+        Enquiry::where('form_name', 'hero_quiz')->get()->each(fn ($e) => $e->update(['quiz_answers' => ['travel_style' => 'Self drive', 'budget' => '$5,000']]));
+        Enquiry::where('form_name', 'package_quote')->update(['package_name' => 'Loire Dream', 'travel_date' => '2027-05-01']);
+
+        $response = $this->get('/admin/enquiries/export?only=hero_quiz');
+        $csv = $this->csv($response);
+        $header = str_getcsv(strtok($csv, "\n"));
+        $this->assertContains('quiz_travel_style', $header);
+        $this->assertContains('quiz_budget', $header);
+        $this->assertNotContains('package_name', $header);   // the quiz does not ask for it
+        $this->assertNotContains('travel_date', $header);
+        $this->assertStringContainsString('Alice', $csv);
+        $this->assertStringNotContainsString('Cara', $csv);
+        $this->assertStringContainsString('-hero_quiz.csv', $response->headers->get('content-disposition'));
+
+        $pkg = $this->csv($this->get('/admin/enquiries/export?only=package_quote'));
+        $pkgHeader = str_getcsv(strtok($pkg, "\n"));
+        $this->assertContains('package_name', $pkgHeader);
+        $this->assertNotContains('quiz_budget', $pkgHeader);
+        $this->assertStringContainsString('Loire Dream', $pkg);
+
+        // all forms = the union of the columns
+        $all = str_getcsv(strtok($this->csv($this->get('/admin/enquiries/export')), "\n"));
+        $this->assertContains('quiz_budget', $all);
+        $this->assertContains('package_name', $all);
+    }
+
+    public function test_the_panel_counts_follow_the_filters_and_the_dates_travel_with_the_export(): void
+    {
+        $this->get('/admin/enquiries?from=2026-11-10&to=2026-11-30')->assertOk()->assertSee('3 enquiries')->assertSee('name="from" value="2026-11-10"', false);
+        $this->get('/admin/enquiries?q=Alice')->assertOk()->assertSee('1 enquiry')->assertDontSee('name="only" value="contact"', false);
+        $csv = $this->csv($this->get('/admin/enquiries/export?only=hero_quiz&from=2026-11-05'));
+        $this->assertStringContainsString('Dan', $csv);
+        $this->assertStringNotContainsString('Alice', $csv);
     }
 
     public function test_the_list_can_be_filtered_by_form(): void
