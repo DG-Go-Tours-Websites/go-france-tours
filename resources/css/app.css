@@ -416,3 +416,11 @@ input[type="date"] { cursor: pointer; }
   .quiz-tile-on { @apply border-brand-orange; }
   .quiz-select { @apply block h-[54px] w-full border border-[#545454] bg-white p-[15px] text-base text-black; }
 }
+
+/* Long pages: the browser skips drawing the sections below the first screens until they are near (faster first paint and
+   less main-thread work on phones). The size guess only matters before a section is first shown. */
+body[data-page='home'] main > section:nth-of-type(n+4),
+body[data-page^='packages/'] main > section:nth-of-type(n+4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+}
