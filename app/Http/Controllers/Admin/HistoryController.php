@@ -34,10 +34,10 @@ class HistoryController extends AdminController
             ->when($f['to'] ?? null, fn ($q, $v) => $q->where('created_at', '<=', $v.' 23:59:59'))
             ->when($f['q'] ?? null, fn ($q, $v) => $q->where(fn ($w) => $w->where('summary', 'like', "%{$v}%")->orWhere('subject_label', 'like', "%{$v}%")))
             // the snapshots are large: only note whether there are any
-            ->select(['id', 'user_name', 'user_email', 'action', 'subject_type', 'summary', 'changes', 'ip', 'created_at'])
+            ->select(['id', 'user_name', 'user_email', 'action', 'subject_type', 'subject_label', 'summary', 'changes', 'ip', 'created_at'])
             ->selectRaw('(snapshot_before IS NOT NULL OR snapshot_after IS NOT NULL) AS has_versions')
             ->latest('created_at')->latest('id')
-            ->paginate(40)->withQueryString();
+            ->paginate(10)->withQueryString();
 
         return view('admin.history', [
             'logs' => $logs,
