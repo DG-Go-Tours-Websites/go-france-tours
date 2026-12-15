@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', initCarousels);
  * ------------------------------------------------------------------ */
 function initLoopCarousels() {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('[data-loop-carousel]').forEach((root) => {
+    const setup = (root) => {
         const view = root.querySelector('.tour-viewport, [data-loop-view]');
         const track = root.querySelector('.tour-track, [data-loop-track]');
         const media = root.dataset.loopCarousel ? matchMedia(root.dataset.loopCarousel) : null;
@@ -418,6 +418,13 @@ function initLoopCarousels() {
         media?.addEventListener('change', () => paint(false));
         paint(false);
         play();
+    };
+    // A carousel that is not shown on this screen (the desktop rows on a phone) is set up only if it is ever shown:
+    // no cloned cards, listeners or layout work for it on load.
+    document.querySelectorAll('[data-loop-carousel]').forEach((root) => {
+        if (root.getClientRects().length) { setup(root); return; }
+        const watch = new ResizeObserver(() => { if (root.getClientRects().length) { watch.disconnect(); setup(root); } });
+        watch.observe(root);
     });
 }
 document.addEventListener('DOMContentLoaded', initLoopCarousels);
