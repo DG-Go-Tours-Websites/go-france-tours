@@ -21,9 +21,22 @@ class SheetsService
         'UTM source', 'UTM medium', 'UTM campaign', 'UTM term', 'UTM content', 'GCLID', 'Page URL', 'Consent given', 'Terms version',
     ];
 
-    /** Which tab of the sheet an enquiry goes to (created by the script when missing). */
-    public static function tabFor(?string $form): string
+    /**
+     * Which tab of the sheet an enquiry goes to (created by the script when missing). An enquiry about a package goes to the
+     * tab of that package's tour type ("Self Drive", "Chauffeur Driven", "Coach Tours"), whichever form it came from;
+     * everything else goes to the tab of its form.
+     */
+    public static function tabFor(Enquiry|string|null $enquiry): string
     {
+        if ($enquiry instanceof Enquiry) {
+            $type = $enquiry->package?->tourType?->name;
+            if (filled($type)) {
+                return trim(mb_substr(preg_replace('/[\[\]*\/\\\\?:]+/', ' ', (string) $type), 0, 100));
+            }
+            $enquiry = $enquiry->form_name;
+        }
+        $form = $enquiry;
+
         return match ($form) {
             'hero_quiz' => 'Hero quiz',
             'package_quote', 'header_modal' => 'Get a Quote',
@@ -85,7 +98,15 @@ class SheetsService
             }
         }
 
-        return array_map(fn ($v) => (string) ($v ?? ''), $fields);
+        $fields = array_map(fn ($v) => (string) ($v ?? ''), $fields);
+
+        // On a tour type tab (Self Drive...) the package name is the fourth thing you read: right after the form.
+        // Existing tabs match columns by header name, so this only decides the order of a brand-new tab.
+        if ($e->package_id && self::tabFor($e) !== self::tabFor($e->form_name)) {
+            $fields = ['Enquiry ID' => $fields['Enquiry ID'], 'Submitted (UTC)' => $fields['Submitted (UTC)'], 'Form' => $fields['Form'], 'Package' => $fields['Package']] + $fields;
+        }
+
+        return $fields;
     }
 
     /** @throws \RuntimeException when the sheet did not accept the row */

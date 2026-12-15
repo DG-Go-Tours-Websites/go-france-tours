@@ -13,7 +13,7 @@
         @else
             <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700"><span class="size-2 rounded-full bg-slate-500"></span> Not connected</span>
         @endif
-        <p class="mt-3 text-sm text-ink-soft">Each form submission (hero quiz, pop-up, package pages, contact) adds one row to its own tab in your Google Sheet (Hero quiz, Get a Quote, Ask a Question, Contact; tabs are created automatically), including UTM and Google Ads tracking. Spreadsheet problems never stop an enquiry from being saved or emailed.</p>
+        <p class="mt-3 text-sm text-ink-soft">Each form submission (hero quiz, pop-up, package pages, contact) adds one row to its own tab in your Google Sheet (Hero quiz, Get a Quote, Ask a Question, Contact; tabs are created automatically). A submission from a package page goes to the tab of that package's tour type instead (Self Drive, Chauffeur Driven, Coach Tours), with the package name in its own column, including UTM and Google Ads tracking. Spreadsheet problems never stop an enquiry from being saved or emailed.</p>
     </div>
 
     @if(session('sheets_error'))
