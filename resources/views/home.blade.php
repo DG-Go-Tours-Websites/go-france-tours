@@ -54,7 +54,7 @@
                         @if($reviews)<p class="ty-way-reviews mt-[5px] flex h-6 items-center gap-2 text-brand-blue"><x-five-stars class="!text-brand-star-yellow [&_svg]:!size-3.5"/> <span class="underline">{{ $reviews }} reviews</span></p>@endif
                         <p class="ty-way-text mb-[15px] mt-[15px] border-t border-[#bdbdbd] pt-5 text-brand-link max-sm:mb-0 max-sm:pt-6 md:mb-[25px]"><span class="max-sm:hidden">{{ $t->summary }}</span></p>
                         <div class="mt-auto">
-                            <a href="{{ route('tours.show', $t->slug) }}" class="ty-way-more block w-fit border-b border-brand-gold pb-0.5 text-brand-blue" aria-label="More info about {{ $t->name }}">More Info</a>
+                            <a href="{{ route('tours.show', $t->slug) }}" class="ty-way-more block w-fit border-b border-brand-gold pb-0.5 text-brand-blue" aria-label="Explore {{ $t->name }}">Explore {{ $t->name }}</a>
                             <button type="button" class="btn btn-primary btn-card mt-5 md:mt-10" data-title="Get a quote: {{ $t->name }}" data-prefill="Interested in: {{ $t->name }}." @click="$store.modal.show({...$el.dataset})">Get a Quote</button>
                             <button type="button" class="btn btn-outline-red btn-card mt-[15px]" data-title="Ask us a question" data-prefill="Question about {{ $t->name }}: " @click="$store.modal.show({...$el.dataset})">Ask Us A Question</button>
                         </div>

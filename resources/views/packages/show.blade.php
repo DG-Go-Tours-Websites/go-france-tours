@@ -33,14 +33,14 @@
 {{-- Tablets and up: three columns with slanted rules. Phones: the source shows one fact at a time on blue. --}}
 <section class="bg-brand-blue text-center text-white md:bg-brand-olive" aria-label="Trip facts"
          x-data="{ fact: 0, timer: null }" x-init="if (window.matchMedia('(max-width: 767px) and (prefers-reduced-motion: no-preference)').matches) timer = setInterval(() => fact = (fact + 1) % {{ count($facts) }}, 4000)">
-    <dl class="container-x py-7 md:flex md:items-center md:justify-center md:gap-3.5 md:py-[1.5625rem]">
+    <dl class="container-x py-7 md:flex md:min-h-[12.8125rem] md:items-center md:justify-center md:gap-3.5 md:py-[1.5625rem]">
         @foreach($facts as [$image, $label, $value])
-            @if(! $loop->first)
-                <svg class="h-[9.6875rem] w-[6.3125rem] shrink-0 max-md:hidden" viewBox="0 0 101 155" fill="none" stroke="currentColor" stroke-dasharray="2 2" aria-hidden="true"><path d="M0 155 90 0M11 155 101 0"/></svg>
-            @endif
-            <div class="{{ $label === 'Price' ? 'md:flex-[2]' : 'md:flex-[3]' }}" :class="fact === {{ $loop->index }} || 'max-md:hidden'">
-                <img src="{{ $icon($image) }}" alt="" width="64" height="64" class="mx-auto size-16">
-                <dt class="ty-fact-label mt-5 uppercase md:mt-[1.1875rem]">{{ $label }}</dt>
+            <div class="{{ $label === 'Price' ? 'md:flex-[2]' : 'md:flex-[3]' }} {{ $loop->first ? '' : 'md:relative md:ml-[7.1875rem]' }}" :class="fact === {{ $loop->index }} || 'max-md:hidden'">
+                <dt>
+                    @if(! $loop->first)<svg class="absolute -left-[7.1875rem] top-1/2 h-[9.6875rem] w-[6.3125rem] -translate-y-1/2 max-md:hidden" viewBox="0 0 101 155" fill="none" stroke="currentColor" stroke-dasharray="2 2" aria-hidden="true"><path d="M0 155 90 0M11 155 101 0"/></svg>@endif
+                    <img src="{{ $icon($image) }}" alt="" width="64" height="64" class="mx-auto size-16">
+                    <span class="ty-fact-label mt-5 block uppercase md:mt-[1.1875rem]">{{ $label }}</span>
+                </dt>
                 <dd class="ty-fact-value">{{ $value }}</dd>
             </div>
         @endforeach
@@ -149,7 +149,7 @@
     <div class="container-x">
         <div class="mx-auto max-w-5xl bg-white px-5 py-9 sm:p-10 lg:p-14">
             <h2 id="enquire-title" class="ty-enquire-title text-center uppercase text-brand-blue">Enquire Now</h2>
-            <p class="ty-enquire-lead mb-9 text-center text-brand-slate">Check availability and start your booking…</p>
+            <p class="ty-enquire-lead mb-9 text-center text-ink-soft">Check availability and start your booking…</p>
             <x-enquiry-form form-id="package-enquiry" form-name="package_quote" :package="$p" :extras="true" submit-label="Submit Enquiry"/>
         </div>
     </div>

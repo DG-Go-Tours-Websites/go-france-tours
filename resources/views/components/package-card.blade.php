@@ -27,7 +27,7 @@
             </ul>
         @endif
         <div class="mt-auto pt-4">
-            <a href="{{ $p->url() }}" class="ty-card-more inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:underline" aria-label="More info: {{ $p->title }}">More Info <x-icon name="arrow-right" class="size-4"/></a>
+            <a href="{{ $p->url() }}" class="ty-card-more inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:underline" aria-label="View details: {{ $p->title }}">View Details <x-icon name="arrow-right" class="size-4"/></a>
             <button type="button" class="btn btn-primary btn-block mt-3 w-full font-lexend uppercase" data-title="Get a quote: {{ $p->title }}"
                     @click="$store.modal.show({form:'package_quote', packageId: {{ $p->id }}, ...$el.dataset})">Get Free Quote</button>
         </div>

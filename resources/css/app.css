@@ -130,8 +130,9 @@
     --color-booking-soft: #4a6070;
     --color-brand-sand: #f0ebe5;
     --color-brand-mist: #fdfaf5;
-    --color-brand-olive: #8b8f54;
+    --color-brand-olive: #747848;         /* the source's #8b8f54, darkened for 4.5:1 with white text (footer bar, package facts band) */
     --color-brand-gold: #dfbe57;
+    --color-brand-gold-text: #e9cd6f;     /* gold small print on blue cards (article cards): 4.9:1 */
     --color-brand-gold-dark: #c9a63f;
     --color-brand-star: #ffb000;
     --color-brand-star-yellow: #f4cc0b;

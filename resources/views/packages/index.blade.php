@@ -54,7 +54,7 @@
                                     </p>
                                     <p class="mt-3 line-clamp-4 text-sm text-ink-soft">{{ $p->summary }}</p>
                                     <div class="mt-auto pt-4">
-                                        <a href="{{ $p->url() }}" class="ty-card-more text-sm font-bold text-brand-red hover:underline" aria-label="More info: {{ $p->title }}">More Info</a>
+                                        <a href="{{ $p->url() }}" class="ty-card-more text-sm font-bold text-brand-red hover:underline" aria-label="View details: {{ $p->title }}">View Details</a>
                                         <button type="button" class="btn btn-primary btn-cta mx-auto mt-3 !w-[17.8125rem] rounded-none !font-normal uppercase" data-title="Get a quote: {{ $p->title }}"
                                                 @click="$store.modal.show({form:'package_quote', packageId: {{ $p->id }}, ...$el.dataset})">Get Quote Now!</button>
                                     </div>
